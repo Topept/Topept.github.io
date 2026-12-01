@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfólio de António Dias, estudante de Jogos Digitais e Multimédia no Politécnico de Leiria.">
-  <title>António Dias | Programador de jogos</title>
+  <meta name="description" content="Portfolio of António Dias, Digital Games and Multimedia student at the Polytechnic of Leiria. Gameplay programming in Unity and Unreal Engine.">
+  <title>António Dias | Game Developer</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,75 +14,150 @@
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
+  <a class="skip-link" href="#content">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="index.html" aria-label="António Dias, página inicial">AD</a>
-      <nav aria-label="Menu principal">
+      <a class="logo" href="index.html" aria-label="António Dias, home page">AD</a>
+      <nav aria-label="Main menu">
         <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
           <span></span>
           <span></span>
           <span></span>
         </button>
         <ul class="nav-list" id="menu">
-          <li><a href="index.html" class="ativo" aria-current="page">Início</a></li>
-          <li><a href="projetos.html">Projetos</a></li>
-          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="index.html" class="ativo" aria-current="page">Home</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a href="skills.html">Skills</a></li>
-          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main id="conteudo">
+  <main id="content">
     <section class="container hero">
-      <img class="hero-photo" src="assets/img/antonio-dias.jpg" alt="Fotografia de António Dias" width="480" height="480">
+      <img class="hero-photo" src="assets/img/antonio-dias.jpg" alt="Photo of António Dias" width="480" height="480">
       <div>
         <h1>António Dias</h1>
-        <p class="subtitulo">Sou estudante do 2º ano de Jogos Digitais e Multimédia no Politécnico de Leiria. Faço jogos em Unity, estou a aprender Unreal Engine e procuro estágio a partir de agosto de 2027, presencial ou remoto.</p>
+        <p class="subtitulo">I'm a second-year Digital Games and Multimedia student at the Polytechnic of Leiria. I make games in Unity, I'm learning Unreal Engine, and I'm looking for an internship from August 2027, on-site or remote.</p>
         <div class="button-row">
-          <a class="btn" href="projetos.html">Ver projetos</a>
-          <a class="btn btn-outline" href="contacto.html">Contacto</a>
+          <a class="btn" href="#projects">See my projects</a>
+          <a class="btn btn-outline" href="contact.html">Contact</a>
           <a class="btn btn-outline" href="https://www.linkedin.com/in/ant%C3%B3nio-dias-7a324a388/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
     </section>
 
-    <section class="container section">
+    <section class="container section" id="projects">
       <div class="section-head">
-        <h2>Projeto em destaque</h2>
-        <a href="projetos.html">Ver todos os projetos</a>
+        <h2>Projects</h2>
+        <p class="cinzento">Open a project to see everything I worked on and why I did it that way.</p>
       </div>
 
-      <article class="feature">
-        <img src="assets/img/lawbot-titulo.jpg" alt="Ecrã de título do LawBot" width="1200" height="675">
-        <div class="feature-body">
-          <h3>LawBot</h3>
-          <ul class="tags">
-            <li>Unity</li>
-            <li>C#</li>
-            <li>Shooter 2D</li>
-            <li>Equipa de 3</li>
-          </ul>
-          <p>Um shooter 2D que fiz no curso com mais duas pessoas. És um robô pequeno a aguentar rondas de inimigos e, entre rondas, gastas o que ganhaste em upgrades.</p>
-          <p>A programação foi minha e também ajudei no game design.</p>
-          <div class="button-row">
-            <a class="btn" href="https://gentle-blob-studios.itch.io/lawbot" target="_blank" rel="noopener noreferrer">Jogar no itch.io</a>
-            <a class="btn btn-outline" href="https://youtu.be/fg-Er66feL4" target="_blank" rel="noopener noreferrer">Ver trailer</a>
+      <div class="filters" role="group" aria-label="Filter projects by category">
+        <button class="filter-btn ativo" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="games" aria-pressed="false">Games</button>
+        <button class="filter-btn" type="button" data-filter="3d-vfx" aria-pressed="false">3D/VFX</button>
+        <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web</button>
+      </div>
+
+      <div class="project-grid">
+        <a class="project-card" href="projects/micro-arena.html" data-category="games">
+          <img src="assets/img/microarena-parry.jpg" alt="The player parries an enemy attack in Micro Arena" width="1280" height="720">
+          <div class="card-body">
+            <h3>Micro Arena</h3>
+            <ul class="tags">
+              <li>Unity</li>
+              <li>C#</li>
+              <li>Solo</li>
+            </ul>
+            <p>A 3D tactical combat prototype built around the parry.</p>
+            <span class="card-more">Read more</span>
           </div>
-        </div>
-      </article>
+        </a>
+
+        <a class="project-card" href="projects/lawbot.html" data-category="games">
+          <img src="assets/img/lawbot-titulo.jpg" alt="LawBot title screen" width="1200" height="675">
+          <div class="card-body">
+            <h3>LawBot</h3>
+            <ul class="tags">
+              <li>Unity</li>
+              <li>C#</li>
+              <li>Team of 3</li>
+            </ul>
+            <p>A 2D action shooter where a small robot fights waves of enemies. I was the programmer.</p>
+            <span class="card-more">Read more</span>
+          </div>
+        </a>
+
+        <a class="project-card" href="projects/game-engines.html" data-category="games">
+          <img src="assets/img/unreal-capa.jpg" alt="Character hanging from a rope in a test level" width="1280" height="720">
+          <div class="card-body">
+            <span class="badge">In development</span>
+            <h3>Game Engines project</h3>
+            <ul class="tags">
+              <li>Unreal Engine</li>
+              <li>Blueprints</li>
+              <li>Team of 3</li>
+            </ul>
+            <p>A group game in Unreal. My part is a rope swing mechanic made in Blueprints.</p>
+            <span class="card-more">Read more</span>
+          </div>
+        </a>
+
+        <a class="project-card" href="projects/matrix-tunnel.html" data-category="3d-vfx">
+          <img src="assets/img/vfx-capa.jpg" alt="Car parked in the tunnel in front of the waterfall" width="1042" height="586">
+          <div class="card-body">
+            <h3>The Matrix tunnel</h3>
+            <ul class="tags">
+              <li>Unreal Engine</li>
+              <li>Niagara</li>
+              <li>Solo</li>
+            </ul>
+            <p>The waterfall tunnel scene from The Matrix, with all the water effects made by me.</p>
+            <span class="card-more">Read more</span>
+          </div>
+        </a>
+
+        <a class="project-card" href="projects/leaning-tower.html" data-category="3d-vfx">
+          <img src="assets/img/torre-frente.jpg" alt="Render of the leaning tower on a small island" width="1280" height="720">
+          <div class="card-body">
+            <h3>Leaning tower</h3>
+            <ul class="tags">
+              <li>Blender</li>
+              <li>3D modelling</li>
+              <li>Team of 2</li>
+            </ul>
+            <p>A hand-painted 3D model. In a pair project, the tower was my part.</p>
+            <span class="card-more">Read more</span>
+          </div>
+        </a>
+
+        <a class="project-card" href="projects/portfolio.html" data-category="web">
+          <img src="assets/img/portfolio.jpg" alt="Home page of an earlier version of this portfolio" width="1280" height="720">
+          <div class="card-body">
+            <h3>This portfolio</h3>
+            <ul class="tags">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+            <p>This site, written by hand without frameworks for the Web Development course.</p>
+            <span class="card-more">Read more</span>
+          </div>
+        </a>
+      </div>
     </section>
 
     <section class="container section">
       <div class="box caixa-contacto">
         <div>
-          <h2>Vamos falar</h2>
-          <p>Se quiseres saber mais sobre algum projeto, manda-me um email.</p>
+          <h2>Let's talk</h2>
+          <p>If you want to know more about any of these projects, send me an email.</p>
         </div>
-        <a class="btn" href="mailto:topepereiradias@gmail.com">Enviar email</a>
+        <a class="btn" href="mailto:topepereiradias@gmail.com">Send email</a>
       </div>
     </section>
   </main>

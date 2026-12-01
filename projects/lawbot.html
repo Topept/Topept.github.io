@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LawBot: a 2D action platformer made in Unity by a team of three. I was the programmer. Systems, code and playtest changes explained.">
+  <title>LawBot | António Dias</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&amp;display=swap">
+  <link rel="stylesheet" href="../css/normalize.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html" aria-label="António Dias, home page">AD</a>
+      <nav aria-label="Main menu">
+        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-list" id="menu">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#projects" class="ativo">Projects</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../skills.html">Skills</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="container project-header">
+      <a class="back-link" href="../index.html#projects">&larr; All projects</a>
+      <h1>LawBot</h1>
+      <p class="lead">A fast 2D action platformer made by a team of three for the 2D Game Project course at the Polytechnic of Leiria. You play a small robot that fights waves of enemies and spends what it earns on upgrades between waves. I was the team's programmer.</p>
+      <ul class="tags">
+        <li>Unity 6</li>
+        <li>C#</li>
+        <li>Team of 3</li>
+        <li>Programmer</li>
+      </ul>
+    </div>
+
+    <div class="container project-hero">
+      <figure>
+        <iframe class="project-video" src="https://www.youtube-nocookie.com/embed/fg-Er66feL4" title="LawBot trailer" width="1280" height="720" allow="encrypted-media; picture-in-picture; fullscreen"></iframe>
+        <figcaption>The LawBot trailer.</figcaption>
+      </figure>
+    </div>
+
+    <section class="container section" aria-labelledby="overview">
+      <div class="summary-grid">
+        <div>
+          <h2 id="overview">Overview</h2>
+          <p>LawBot is a side-scrolling shooter. You move, jump and shoot through ten waves of enemies that get faster and tougher, and after each wave a shop opens where you choose how to build your robot. There are three difficulty levels and an endless mode.</p>
+          <p>We worked as a small studio, Gentle Blob Studios: Mariana as game designer and project manager, Joaquim as artist, and me as programmer. I wrote the game's code (32 C# scripts), built the first prototype and helped with the game design. We tested the prototype with 8 players from our target audience, and their feedback shaped the final version.</p>
+
+          <h3>Everything I worked on</h3>
+          <ol class="contrib-list">
+            <li><a href="#player">Player controller</a>: movement, double jump with a jump buffer, dash</li>
+            <li><a href="#attacks">One button, two attacks</a>: quick shots and a charged laser</li>
+            <li><a href="#waves">Waves and spawning</a>: how each wave is built and how it scales</li>
+            <li><a href="#enemies">Enemies</a>: melee AI, bottle throwers, stomping, elites</li>
+            <li><a href="#shop">Shop and upgrades</a>: 16 upgrades in three tiers</li>
+            <li><a href="#difficulty">Difficulty and modes</a>: Easy, Normal, Hard and Endless</li>
+            <li><a href="#feel">Feedback and game feel</a>: shake, knockback, low health warning</li>
+            <li><a href="#menus">Menus and settings</a>: audio, video, key rebinding</li>
+            <li><a href="#playtests">Playtesting</a>: what players said and what changed</li>
+          </ol>
+          <p class="note">Short on time? Watch the trailer, then read the highlighted summary at the top of each section.</p>
+        </div>
+
+        <aside class="box" aria-label="Project details">
+          <dl class="facts">
+            <dt>Type</dt>
+            <dd>University project, team of 3</dd>
+            <dt>Course</dt>
+            <dd>2D Game Project</dd>
+            <dt>My role</dt>
+            <dd>Game programmer, with help on the game design</dd>
+            <dt>Team</dt>
+            <dd>Mariana Falcão (game design, project management), Joaquim Rodrigues (art)</dd>
+            <dt>Engine</dt>
+            <dd>Unity 6, C#, Input System, Cinemachine</dd>
+            <dt>Code</dt>
+            <dd>32 scripts, about 3,700 lines</dd>
+            <dt>Year</dt>
+            <dd>2026</dd>
+          </dl>
+          <div class="button-row">
+            <a class="btn" href="https://gentle-blob-studios.itch.io/lawbot" target="_blank" rel="noopener noreferrer">Play on itch.io</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container section" id="player">
+      <h2>1. Player controller</h2>
+      <p class="in-short">Side movement, a double jump, a dash on Shift, and a jump buffer so a jump pressed slightly before landing still happens.</p>
+
+      <div class="split">
+        <figure>
+          <img src="../assets/img/lawbot-proto-shoot.jpg" alt="The robot in the first prototype, shooting to the left" width="729" height="302" loading="lazy">
+          <figcaption>The robot in the first playable prototype.</figcaption>
+        </figure>
+        <div class="prose">
+          <ul>
+            <li>Movement runs in <code>FixedUpdate</code> on a <code>Rigidbody2D</code>, because it is physics. Input is read in the Input System callbacks.</li>
+            <li>The ground check is a small circle overlap at the robot's feet, the same one the stomp attack uses, so both always agree on whether the robot is on the ground.</li>
+            <li>Two jumps, reset on landing. Jump height and speed read multipliers from the upgrade system.</li>
+            <li>A dash of 0.15 s at high speed with a trail and a 1 s cooldown.</li>
+            <li>The body and the gun have separate animators. Every animation call goes to both, so they never get out of sync.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h3>Jump buffer</h3>
+        <p>Without a buffer, pressing jump a moment before touching the ground does nothing, and it feels like the game ignored you. Here the press is remembered for 0.15 s and the jump comes out on the frame the robot lands.</p>
+<pre class="code"><code>public void OnJump(InputAction.CallbackContext context)
+{
+    if (!context.performed) return;
+
+    if (jumpsRemaining &gt; 0)
+        PerformJump();
+    else
+        jumpBufferTimer = jumpBufferTime; // no jumps left: remember the press for a moment
+}
+
+// in Update(), on the frame the robot lands
+if (grounded &amp;&amp; !wasGrounded)
+{
+    jumpsRemaining = maxJumps;
+
+    // a jump pressed just before landing comes out now
+    if (jumpBufferTimer &gt; 0f)
+        PerformJump();
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="container section" id="attacks">
+      <h2>2. One button, two attacks</h2>
+      <p class="in-short">Tap to shoot. Hold for 3 seconds and the robot changes colour, and releasing fires a laser that pierces through enemies. Both attacks are on the same button.</p>
+
+      <div class="split">
+        <figure>
+          <img src="../assets/img/lawbot-combate.jpg" alt="The robot shooting at a group of enemies" width="1200" height="675" loading="lazy">
+          <figcaption>Shooting at a group of enemies.</figcaption>
+        </figure>
+        <div class="prose">
+          <ul>
+            <li>Pressing starts the charge and releasing decides the attack: if the button was held long enough it fires the laser, otherwise a normal shot.</li>
+            <li>While charging, the robot's colour slowly changes, so you can see when the laser is ready without a UI bar.</li>
+            <li>The laser deals huge damage and goes through 2 enemies. The Extended Beam upgrade adds one more per level, and Quick Charge cuts 0.5 s off the charge per level (never below 0.5 s).</li>
+            <li>The Spread Shot upgrade adds bullets in a fan, alternating above and below the main shot, 10 degrees apart.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="prose">
+<pre class="code"><code>if (context.canceled &amp;&amp; isCharging)
+{
+    isCharging = false;
+    float holdDuration = Time.time - chargeStartTime;
+    // ...
+
+    if (holdDuration &gt;= actualChargeTime)
+    {
+        // held long enough: fire the laser
+        Instantiate(laserPrefab, GetSpawnPosition(spawnSource), GetSpawnRotation());
+        nextFireTime = Time.time + actualCooldown;
+    }
+    else if (Time.time &gt;= nextFireTime)
+    {
+        // quick tap: normal shot, if the cooldown allows it
+        FireBulletSpread();
+        nextFireTime = Time.time + actualCooldown;
+    }
+}</code></pre>
+
+        <h3>Bullet pool</h3>
+        <p>Bullets are fired all the time, so creating and destroying one per shot makes work for the garbage collector and can cause small stutters. The game creates 20 bullets at the start and reuses them. If they're all in use, it makes a new one instead of failing.</p>
+<pre class="code"><code>public GameObject GetBullet(Vector3 position, Quaternion rotation)
+{
+    GameObject bullet = pool.Count &gt; 0 ? pool.Dequeue() : Instantiate(bulletPrefab);
+
+    bullet.transform.position = position;
+    bullet.transform.rotation = rotation;
+    bullet.SetActive(true);
+    return bullet;
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="container section" id="waves">
+      <h2>3. Waves and spawning</h2>
+      <p class="in-short">Ten waves. Each one has more enemies, spawns them faster and allows more on screen at once. When a wave is cleared the shop opens, and the next wave only starts when you are done shopping.</p>
+
+      <div class="split">
+        <div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Value</th>
+                  <th scope="col">Wave 1</th>
+                  <th scope="col">Each new wave</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Enemies in the wave</td>
+                  <td>6</td>
+                  <td>+3 (max 25)</td>
+                </tr>
+                <tr>
+                  <td>Time between spawns</td>
+                  <td>2 s</td>
+                  <td>&minus;0.08 s (min 0.4 s)</td>
+                </tr>
+                <tr>
+                  <td>Enemies alive at once</td>
+                  <td>4</td>
+                  <td>+1 every 2 waves (max 9)</td>
+                </tr>
+                <tr>
+                  <td>Elite chance</td>
+                  <td>0%</td>
+                  <td>12% from wave 3</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <figure>
+          <img src="../assets/img/lawbot-gameplay.jpg" alt="A wave in progress with the enemies-left counter" width="1200" height="675" loading="lazy">
+          <figcaption>A wave in progress, with the enemies-left counter.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose">
+        <p>The limit on enemies alive at once matters as much as the total. Without it, a wave of 25 would arrive all together. With it, the pressure builds up slowly and stays readable.</p>
+        <p>Enemies spawn just outside the camera on a random side, at ground level. The height is fixed on purpose: if it followed the camera, enemies would appear in the air every time the player jumped.</p>
+<pre class="code"><code>private void StartNextWave()
+{
+    currentWave++;
+    int waveIndex = currentWave - 1;
+
+    // wave 1 = starting amount, each wave after adds "extra" enemies
+    currentEnemiesPerWave = Mathf.Min(maxEnemiesPerWave,
+        startingEnemiesPerWave + waveIndex * extraEnemiesPerWave);
+
+    // each wave spawns a bit faster, down to a minimum
+    currentTimeBetweenSpawns = Mathf.Max(minTimeBetweenSpawns,
+        timeBetweenSpawns - waveIndex * timeReductionPerWave);
+
+    // the limit of enemies alive at once grows slowly
+    currentMaxAlive = Mathf.Min(maxAliveCap, startingMaxAlive + waveIndex / 2);
+    // ...
+}</code></pre>
+        <p>The HUD counter shows the enemies that still have to spawn plus the ones alive right now, so it only reaches zero when the wave is really over. The number of enemies alive is a static counter updated by each enemy's <code>Awake</code> and <code>OnDestroy</code>, instead of searching the scene for enemies every frame.</p>
+      </div>
+    </section>
+
+    <section class="container section" id="enemies">
+      <h2>4. Enemies</h2>
+      <p class="in-short">A melee enemy that chases and attacks, a thrower that pops up and throws bottles, and a stomp attack for jumping on enemies. Every wave makes enemies stronger, and some become elites.</p>
+
+      <div class="split">
+        <figure>
+          <img src="../assets/img/lawbot-proto-hit.jpg" alt="The robot next to an enemy that flashes red after being hit" width="631" height="344" loading="lazy">
+          <figcaption>Prototype: an enemy flashing red after a hit.</figcaption>
+        </figure>
+        <div class="prose">
+          <h3>Melee enemy</h3>
+          <ul>
+            <li>Walks towards the player and stops to attack when in range.</li>
+            <li>The damage is applied by an Animation Event on the frame where the knife hits, not when the attack starts.</li>
+            <li>Flips its sprite to always face the player.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>When the hit lands, the enemy checks the distance again. If you dodged during the swing, you take no damage. That makes reacting to the animation worth it.</p>
+<pre class="code"><code>// Animation Event: called on the frame the attack connects
+public void DealDamage()
+{
+    if (player == null) return;
+
+    // only hurts the player if they are still in range when the hit lands
+    float distanceToPlayer = Vector2.Distance(transform.position, player.position);
+    if (distanceToPlayer &gt; attackRange) return;
+
+    Health playerHealth = player.GetComponent&lt;Health&gt;();
+    if (playerHealth != null)
+        playerHealth.TakeDamage(attackDamage);
+    // ...
+}</code></pre>
+
+        <h3>Scaling and elites</h3>
+        <p>Each wave raises the enemies' level: +0.4 speed, +6 damage, +40 health, slightly faster attacks and animations (up to 1.4&times;), and more resistance to knockback, so late waves don't get pushed around as easily. From wave 3 each enemy has a 12% chance to be an elite: red, 30% bigger, with 2.5&times; health and 1.5&times; damage.</p>
+
+        <h3>Throwers</h3>
+        <p>Throwers appear at fixed points, throw a bottle at where the player was, and leave. A spawn point is only used while it is visible on camera, so a bottle never comes from somewhere you couldn't see. They come from a pool and don't count towards the wave, so they add pressure without making waves longer.</p>
+
+        <h3>Stomp</h3>
+        <p>Landing on an enemy damages it and bounces the robot up. It uses a box check below the player instead of collisions, so it works wherever the enemy's collider is. The results go into a reused array (the "NonAlloc" version) because the check runs every frame while falling.</p>
+      </div>
+    </section>
+
+    <section class="container section" id="shop">
+      <h2>5. Shop and upgrades</h2>
+      <p class="in-short">After each wave a shop building unlocks. Inside, 3 random cards come from a pool of 16 upgrades in three tiers, and each level of an upgrade costs 40% more than the last.</p>
+
+      <div class="media-grid">
+        <figure>
+          <img src="../assets/img/lawbot-proto-shop.jpg" alt="The first shop, opened with Tab, with three upgrade cards" width="1280" height="720" loading="lazy">
+          <figcaption>The first shop in the prototype, opened with Tab.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/lawbot-loja.jpg" alt="The final upgrade shop" width="1200" height="675" loading="lazy">
+          <figcaption>The final shop.</figcaption>
+        </figure>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Tier</th>
+              <th scope="col">Max level</th>
+              <th scope="col">Examples</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Stats (5 upgrades)</td>
+              <td>6</td>
+              <td>Rapid Fire, Hollow Points (+6 damage), Iron Skin (+15 HP), Speed Boost, Quick Feet</td>
+            </tr>
+            <tr>
+              <td>Mechanics (8)</td>
+              <td>3</td>
+              <td>Spread Shot, Piercing Shot, Vampire, Critical Hits, Extended Beam, Quick Charge</td>
+            </tr>
+            <tr>
+              <td>Game changers (3)</td>
+              <td>1</td>
+              <td>Adrenaline Rush, Last Stand, Glass Cannon (+30 damage, &minus;20 max HP)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose">
+        <p>The tiers keep cheap stat upgrades from being as strong as the ones that change how you play. Small upgrades can be bought many times. The ones that change the rules can only be bought once and cost the most.</p>
+<pre class="code"><code>// Picks 3 random upgrades that aren't maxed, only when the shop opens
+private void GenerateOffers()
+{
+    currentOffers.Clear();
+
+    List&lt;UpgradeData&gt; pool = new List&lt;UpgradeData&gt;();
+    foreach (UpgradeData u in upgradePool)
+        if (GameMode.IsEndless || upgradeLevels[u.type] &lt; u.maxLevel)
+            pool.Add(u);
+
+    for (int i = 0; i &lt; 3 &amp;&amp; pool.Count &gt; 0; i++)
+    {
+        int r = Random.Range(0, pool.Count);
+        currentOffers.Add(pool[r]);
+        pool.RemoveAt(r); // no repeated cards
+    }
+    RefreshCards();
+}
+
+// Each level already bought makes the next one 40% more expensive
+private int GetScaledCost(UpgradeData offer)
+{
+    int level = upgradeLevels[offer.type];
+    return Mathf.RoundToInt(offer.cost * (1f + 0.4f * level));
+}</code></pre>
+        <ul>
+          <li>The cards stay the same after you buy something. A card is only replaced when that upgrade reaches its max level.</li>
+          <li>Buy buttons are disabled when you can't afford them, and each card shows a progress bar of its level.</li>
+          <li>The game pauses while the shop is open, and opening it heals the robot to full.</li>
+          <li>All upgrades live in one <code>PlayerUpgrades</code> component that other scripts read when they shoot, jump or take damage, so the shop never has to know how the player works.</li>
+        </ul>
+        <p>The prototype opened the shop with Tab at any time. In the final version it is a building in the level that unlocks after each wave: an arrow at the edge of the screen points to it, and you press E inside. That change came from playtesting (see <a href="#playtests">section 9</a>).</p>
+      </div>
+    </section>
+
+    <section class="container section" id="difficulty">
+      <h2>6. Difficulty and modes</h2>
+      <p class="in-short">Three difficulty levels change the enemies and also the rewards. Harder means more score but less money, so the shop is tighter. Endless mode removes the wave and level limits.</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Multiplier</th>
+              <th scope="col">Easy</th>
+              <th scope="col">Normal</th>
+              <th scope="col">Hard</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Enemy health</td>
+              <td>0.7&times;</td>
+              <td>1&times;</td>
+              <td>1.5&times;</td>
+            </tr>
+            <tr>
+              <td>Enemy damage</td>
+              <td>0.7&times;</td>
+              <td>1&times;</td>
+              <td>1.4&times;</td>
+            </tr>
+            <tr>
+              <td>Enemy speed</td>
+              <td>0.85&times;</td>
+              <td>1&times;</td>
+              <td>1.2&times;</td>
+            </tr>
+            <tr>
+              <td>Score</td>
+              <td>0.6&times;</td>
+              <td>1&times;</td>
+              <td>1.75&times;</td>
+            </tr>
+            <tr>
+              <td>Currency</td>
+              <td>1.4&times;</td>
+              <td>1&times;</td>
+              <td>0.7&times;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose">
+        <p>Score and currency go in opposite directions on purpose. Easy gives more money and less score. Hard gives less money, so upgrades are harder to get, and rewards the risk with a lot more score.</p>
+        <p>The chosen difficulty and mode are kept in two small static classes. They survive the change from the menu scene to the game scene without a save file or an object that is never destroyed.</p>
+      </div>
+    </section>
+
+    <section class="container section" id="feel">
+      <h2>7. Feedback and game feel</h2>
+      <p class="in-short">Every hit has screen shake, knockback and a flash. When health is low, a heartbeat gets louder and faster and the screen glitches, as if the robot is breaking down.</p>
+      <div class="prose">
+        <ul>
+          <li>Screen shake through Cinemachine Impulse, with an option to turn it off in the settings.</li>
+          <li>Knockback on the player and enemies, with resistance that grows with the enemy's level.</li>
+          <li>A red damage flash and a health bar on the player.</li>
+          <li>A low health warning: a heartbeat that speeds up as health drops, and a glitch overlay on the screen.</li>
+          <li>Coins that burst out of defeated enemies. They are only visual: the money is added when the enemy dies.</li>
+          <li>A "Wave X" banner, a kill streak that multiplies the score, and a high score saved on the device.</li>
+          <li>On game over, two black bars close in from the edges and the music changes.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container section" id="menus">
+      <h2>8. Menus and settings</h2>
+      <p class="in-short">A main menu with difficulty and mode selection, a pause menu, and settings for audio, video and controls, all saved between sessions.</p>
+      <div class="prose">
+        <ul>
+          <li>Main menu: Play, choose a difficulty, choose a mode, then the game loads. Also options, credits and quit.</li>
+          <li>Settings: Master, Music and SFX volumes through an Audio Mixer, fullscreen, VSync, resolution, quality and screen shake.</li>
+          <li>Key rebinding with the Input System: each action can be assigned to a different key, saved in PlayerPrefs.</li>
+          <li>Buttons shrink when pressed and bounce back when released.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container section" id="playtests">
+      <h2>9. Playtesting</h2>
+      <p class="in-short">We tested the prototype with 8 players from our target audience. Most rated it 4 or 5 out of 5 for fun, and their comments pointed to specific problems that the final version fixes.</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">What players said</th>
+              <th scope="col">What the final version does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>"There's no objective, just point and shoot." "Add a remaining enemies counter."</td>
+              <td>Ten waves with a "Wave X" banner and an enemies-left counter.</td>
+            </tr>
+            <tr>
+              <td>Opening and closing the shop with Tab rerolled the cards.</td>
+              <td>The shop is a building that unlocks once per wave. Cards are drawn once when it opens, and closing it locks it until the next wave.</td>
+            </tr>
+            <tr>
+              <td>Moving against a wall made the robot cling to it and float.</td>
+              <td>The arena walls use a zero-friction physics material.</td>
+            </tr>
+            <tr>
+              <td>"Put jump and shoot on different keys."</td>
+              <td>Every action can be rebound in the settings.</td>
+            </tr>
+            <tr>
+              <td>"The laser takes too long to charge."</td>
+              <td>The Quick Charge upgrade cuts the charge time by 0.5 s per level.</td>
+            </tr>
+            <tr>
+              <td>"Enemies are a bit too fast."</td>
+              <td>Easy mode makes enemies 15% slower, and waves scale up gradually.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <nav class="container section project-nav" aria-label="Other projects">
+      <a class="btn btn-outline" href="micro-arena.html">&larr; Micro Arena</a>
+      <a class="btn btn-outline" href="game-engines.html">Game Engines project &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 António Dias</p>
+      <ul class="footer-links">
+        <li><a href="mailto:topepereiradias@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/ant%C3%B3nio-dias-7a324a388/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://gentle-blob-studios.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

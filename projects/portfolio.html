@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="This portfolio: a hand-written site in HTML, CSS and JavaScript, made for the Web Development course.">
+  <title>This portfolio | António Dias</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&amp;display=swap">
+  <link rel="stylesheet" href="../css/normalize.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html" aria-label="António Dias, home page">AD</a>
+      <nav aria-label="Main menu">
+        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-list" id="menu">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#projects" class="ativo">Projects</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../skills.html">Skills</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="container project-header">
+      <a class="back-link" href="../index.html#projects">&larr; All projects</a>
+      <h1>This portfolio</h1>
+      <p class="lead">The site you are reading. I turned my one-page portfolio into a multi-page site for the Web Development course, written by hand in HTML, CSS and JavaScript, without frameworks.</p>
+      <ul class="tags">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Solo</li>
+      </ul>
+    </div>
+
+    <div class="container project-hero">
+      <figure>
+        <img src="../assets/img/portfolio.jpg" alt="The home page of an earlier version of this portfolio" width="1280" height="720">
+        <figcaption>The home page of the earlier version, before the project pages.</figcaption>
+      </figure>
+    </div>
+
+    <section class="container section" aria-labelledby="overview">
+      <div class="summary-grid">
+        <div>
+          <h2 id="overview">Overview</h2>
+          <p>The first version showed the projects in pop-up windows. After feedback from a game designer, I moved every project to the home page and gave each one its own page, written so it works for someone with one minute, five minutes or fifteen.</p>
+
+          <h3>Everything I worked on</h3>
+          <ol class="contrib-list">
+            <li><a href="#layout">Layout</a>: Flexbox, Grid and a mobile version</li>
+            <li><a href="#javascript">JavaScript</a>: menu, project filter and small extras</li>
+            <li><a href="#project-pages">Project pages</a>: one structure for every project</li>
+          </ol>
+        </div>
+
+        <aside class="box" aria-label="Project details">
+          <dl class="facts">
+            <dt>Type</dt>
+            <dd>University project, solo</dd>
+            <dt>Course</dt>
+            <dd>Web Development</dd>
+            <dt>Built with</dt>
+            <dd>HTML, CSS, JavaScript</dd>
+            <dt>Hosting</dt>
+            <dd>GitHub Pages</dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container section" id="layout">
+      <h2>1. Layout</h2>
+      <p class="in-short">The layout uses Flexbox and CSS Grid and adapts to phones with media queries. Colours and fonts live in CSS variables.</p>
+      <div class="prose">
+        <ul>
+          <li>The project grid fills as many columns as fit the screen, so it works on any width without extra rules.</li>
+          <li>Below 760 px the menu turns into a button, and every two-column layout stacks into one column.</li>
+          <li>A skip link, visible focus outlines and alt text on every image.</li>
+        </ul>
+<pre class="code"><code>.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}</code></pre>
+        <p>Two small fixes came from testing the project pages on a phone:</p>
+<pre class="code"><code>/* When jumping to a section, the title isn't hidden under the sticky header */
+[id] {
+  scroll-margin-top: 84px;
+}
+
+/* Without this, a wide table stretches the column instead of scrolling inside it */
+.split &gt; *,
+.summary-grid &gt; *,
+.media-grid &gt; * {
+  min-width: 0;
+}</code></pre>
+        <p>Grid items can't shrink below their content by default, so a single wide table made the whole page scroll sideways on a 375 px screen.</p>
+      </div>
+    </section>
+
+    <section class="container section" id="javascript">
+      <h2>2. JavaScript</h2>
+      <p class="in-short">Plain JavaScript for the mobile menu, the project filter and a button that copies my email.</p>
+      <div class="prose">
+        <ul>
+          <li>The mobile menu updates <code>aria-expanded</code>, so screen readers know if it is open.</li>
+          <li>The filter buttons use <code>aria-pressed</code> and hide the projects that don't match.</li>
+          <li>The short gameplay clips play on their own, except for visitors who asked their system for reduced motion.</li>
+        </ul>
+<pre class="code"><code>filterButtons.forEach(function (button) {
+  button.addEventListener('click', function () {
+    const category = button.dataset.filter;
+
+    // .ativo is for the CSS, aria-pressed is for screen readers
+    filterButtons.forEach(function (btn) {
+      btn.classList.toggle('ativo', btn === button);
+      btn.setAttribute('aria-pressed', btn === button);
+    });
+
+    projectCards.forEach(function (card) {
+      const show = category === 'all' || card.dataset.category === category;
+      card.classList.toggle('escondido', !show);
+    });
+  });
+});
+
+// The short clips play on their own, except for people who asked for less motion
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('video[autoplay]').forEach(function (video) {
+    video.pause();
+    video.removeAttribute('autoplay');
+  });
+}</code></pre>
+        <p>The project categories are plain <code>data-category</code> attributes in the HTML, so adding a project never means touching the JavaScript.</p>
+      </div>
+    </section>
+
+    <section class="container section" id="project-pages">
+      <h2>3. Project pages</h2>
+      <p class="in-short">Every project page follows the same order: the result first, then a short summary, then a section for each thing I worked on.</p>
+      <div class="prose">
+        <ul>
+          <li>A video or image of the final result at the top.</li>
+          <li>A short overview, the context (course, team size, my role) and a list of everything I worked on, with links to each section.</li>
+          <li>Each section starts with a short highlighted summary, followed by images or clips and the full explanation.</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="container section project-nav" aria-label="Other projects">
+      <a class="btn btn-outline" href="leaning-tower.html">&larr; Leaning tower</a>
+      <a class="btn btn-outline" href="micro-arena.html">Micro Arena &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 António Dias</p>
+      <ul class="footer-links">
+        <li><a href="mailto:topepereiradias@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/ant%C3%B3nio-dias-7a324a388/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://gentle-blob-studios.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

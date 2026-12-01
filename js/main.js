@@ -33,58 +33,18 @@ filterButtons.forEach(function (button) {
     });
 
     projectCards.forEach(function (card) {
-      const show = category === 'todos' || card.dataset.category === category;
+      const show = category === 'all' || card.dataset.category === category;
       card.classList.toggle('escondido', !show);
     });
   });
 });
 
 
-const modal = document.querySelector('#modal');
-const modalTitle = document.querySelector('#modal-title');
-const modalContent = document.querySelector('#modal-content');
-const modalClose = document.querySelector('.modal-close');
-let lastFocused;
-
-function openModal(card) {
-  // Os detalhes de cada projeto estão escondidos dentro do próprio card
-  modalTitle.textContent = card.querySelector('h2').textContent;
-  modalContent.innerHTML = card.querySelector('.project-details').innerHTML;
-
-  lastFocused = document.activeElement;
-  modal.hidden = false;
-  document.body.classList.add('modal-open');
-  modalClose.focus();
-}
-
-function closeModal() {
-  modal.hidden = true;
-  document.body.classList.remove('modal-open');
-  // Apagar o conteúdo também pára o vídeo, se estiver a tocar
-  modalContent.innerHTML = '';
-  lastFocused.focus();
-}
-
-if (modal) {
-  projectCards.forEach(function (card) {
-    card.addEventListener('click', function () {
-      openModal(card);
-    });
-  });
-
-  modalClose.addEventListener('click', closeModal);
-
-  // Só fecha se o clique for no fundo escuro, não dentro da caixa
-  modal.addEventListener('click', function (event) {
-    if (event.target === modal) {
-      closeModal();
-    }
-  });
-
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && !modal.hidden) {
-      closeModal();
-    }
+// Os clips curtos tocam sozinhos, exceto para quem pediu menos movimento no sistema
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('video[autoplay]').forEach(function (video) {
+    video.pause();
+    video.removeAttribute('autoplay');
   });
 }
 
@@ -94,9 +54,9 @@ const copyBtn = document.querySelector('#copy-email');
 if (copyBtn) {
   copyBtn.addEventListener('click', function () {
     navigator.clipboard.writeText(copyBtn.dataset.email).then(function () {
-      copyBtn.textContent = 'Copiado!';
+      copyBtn.textContent = 'Copied!';
       setTimeout(function () {
-        copyBtn.textContent = 'Copiar';
+        copyBtn.textContent = 'Copy';
       }, 2000);
     });
   });

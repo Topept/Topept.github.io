@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A group game in Unreal Engine for the Game Engines course. My part is a rope swing mechanic made in Blueprints, explained node by node.">
+  <title>Game Engines project | António Dias</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&amp;display=swap">
+  <link rel="stylesheet" href="../css/normalize.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html" aria-label="António Dias, home page">AD</a>
+      <nav aria-label="Main menu">
+        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-list" id="menu">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#projects" class="ativo">Projects</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../skills.html">Skills</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="container project-header">
+      <a class="back-link" href="../index.html#projects">&larr; All projects</a>
+      <span class="badge">In development</span>
+      <h1>Game Engines project</h1>
+      <p class="lead">A game in Unreal Engine 5 that I'm making with two classmates for the Game Engines course. My part so far is a rope swing: the player grabs points in the air with E, swings like a pendulum and lets go with momentum. It's made entirely in Blueprints.</p>
+      <ul class="tags">
+        <li>Unreal Engine 5.8</li>
+        <li>Blueprints</li>
+        <li>Team of 3</li>
+      </ul>
+    </div>
+
+    <div class="container project-hero">
+      <figure>
+        <!-- O #t=0,10.2 faz o vídeo parar aos 10,2 s, antes de aparecer o editor do Unreal -->
+        <video controls playsinline preload="metadata" poster="../assets/img/unreal-poster.jpg" width="1724" height="736">
+          <source src="../assets/video/unreal-gameplay.mp4#t=0,10.2" type="video/mp4">
+          Your browser can't play this video.
+        </video>
+        <figcaption>The rope swing in a test level.</figcaption>
+      </figure>
+    </div>
+
+    <section class="container section" aria-labelledby="overview">
+      <div class="summary-grid">
+        <div>
+          <h2 id="overview">Overview</h2>
+          <p>This is a group project that is still in development, so this page will grow with it. For now it covers the mechanic I'm responsible for.</p>
+          <p>All of the rope logic lives in one actor, <code>BP_GrapplePoint</code>. A level designer only has to drop points into the level. The player character didn't need any rope code at all.</p>
+
+          <h3>Everything I worked on</h3>
+          <ol class="contrib-list">
+            <li><a href="#structure">The grapple point actor</a>: components, settings and how the graph is organised</li>
+            <li><a href="#detection">Detection</a>: which point is active, and the floating prompt</li>
+            <li><a href="#grab">Grabbing the rope</a>: blocked paths, rope length, attaching the cable</li>
+            <li><a href="#swing">Swing physics</a>: a pendulum on top of Character Movement</li>
+            <li><a href="#release">Letting go</a>: the momentum launch</li>
+            <li><a href="#feedback">Visual feedback</a>: one event for text, light and glow</li>
+          </ol>
+          <p class="note">Short on time? Watch the video, then read the highlighted summary at the top of each section.</p>
+        </div>
+
+        <aside class="box" aria-label="Project details">
+          <dl class="facts">
+            <dt>Type</dt>
+            <dd>University project, team of 3</dd>
+            <dt>Course</dt>
+            <dd>Game Engines</dd>
+            <dt>My role</dt>
+            <dd>Gameplay: rope swing mechanic</dd>
+            <dt>Engine</dt>
+            <dd>Unreal Engine 5.8, Blueprints</dd>
+            <dt>Blueprint size</dt>
+            <dd>244 nodes in 8 commented sections</dd>
+            <dt>Status</dt>
+            <dd>In development</dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container section" id="structure">
+      <h2>1. The grapple point actor</h2>
+      <p class="in-short">One self-contained Blueprint with a detection sphere, a cable, a glowing mesh, a light and a floating text. Its Event Graph is split into eight commented sections, one per job.</p>
+
+      <figure>
+        <img src="../assets/img/rope-overview.jpg" alt="The whole Event Graph of BP_GrapplePoint, divided into eight comment boxes" width="1400" height="722" loading="lazy">
+        <figcaption>The whole Event Graph. The comments are in Portuguese: player detection, enter range, leave range, grab rope (E key), text and activation, swing physics and rotation, release rope, and visual feedback.</figcaption>
+      </figure>
+
+      <div class="split">
+        <div class="prose">
+          <h3>Components</h3>
+          <ul>
+            <li><strong>DetectionSphere:</strong> finds the player. Its radius is set from Grapple Range in the Construction Script, so changing the range in the Details panel updates the sphere straight away.</li>
+            <li><strong>Cable:</strong> Unreal's Cable Component, which draws the rope.</li>
+            <li><strong>PointMesh, GlowMesh and GlowLight:</strong> the anchor and its glow.</li>
+            <li><strong>TextRender:</strong> the floating prompt.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="note">Settings exposed in the Details panel</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Variable</th>
+                  <th scope="col">Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Grapple Range</td>
+                  <td>800 units</td>
+                </tr>
+                <tr>
+                  <td>Cable Attach Bone</td>
+                  <td>hand_r</td>
+                </tr>
+                <tr>
+                  <td>Launch Strength</td>
+                  <td>1.2</td>
+                </tr>
+                <tr>
+                  <td>Swing Damping</td>
+                  <td>0.1</td>
+                </tr>
+                <tr>
+                  <td>Tilt Speed</td>
+                  <td>6</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" id="detection">
+      <h2>2. Detection</h2>
+      <p class="in-short">When the player is inside a point's sphere, that point lights up and shows "[E] Grab". Only one point can be active at a time, using a tag on the player as a lock.</p>
+      <div class="prose">
+        <ul>
+          <li>The sphere's overlap events cast to the player character and store a reference. When the player leaves, the point turns off, unless they are still swinging on it.</li>
+          <li>To activate, a point adds the tag "Grapple" to the player and calls <strong>Enable Input</strong>, so this actor receives the E key. Turning off removes the tag and calls <strong>Disable Input</strong>.</li>
+          <li>On Tick, a point only activates if it isn't active yet <em>and</em> the player doesn't already have the "Grapple" tag. If two points overlap, the first one keeps the player and E never triggers two ropes.</li>
+          <li>The floating text rotates every frame to face the camera (Find Look at Rotation from the text to the camera), so it's always readable.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container section" id="grab">
+      <h2>3. Grabbing the rope</h2>
+      <p class="in-short">Pressing E first checks that nothing blocks the path to the anchor. Then it records the rope length, removes the part of the player's velocity that points along the rope, and attaches the cable to the character's right hand.</p>
+
+      <figure>
+        <img src="../assets/img/rope-grab.jpg" alt="Blueprint nodes that set the cable length, remove velocity along the rope and attach the cable to the hand bone" width="1400" height="358" loading="lazy">
+        <figcaption>Setting the cable length, projecting the velocity (Normalize, Dot, Multiply, Subtract) and attaching the cable to the hand.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <ol>
+          <li><strong>Line trace</strong> from the anchor to the player, ignoring both of them. If it hits something, the point turns red and shows "Path blocked", so you can't grab a rope through a wall.</li>
+          <li>If the player is standing on the ground, the movement mode switches to <strong>Falling</strong> and the player is lifted 5 units, so the swing starts in the air instead of fighting ground friction.</li>
+          <li><strong>Rope length</strong> = the distance between the anchor and the player at that moment. The visible cable is set to 95% of it so it looks tight.</li>
+          <li>The velocity component along the rope is removed: <code>v = v - dir * dot(v, dir)</code>. Only the sideways movement is kept, so the swing starts smoothly instead of with a jerk.</li>
+          <li>The cable end is attached to the <code>hand_r</code> bone of the character's mesh.</li>
+          <li>Air braking and Orient Rotation to Movement are saved into variables and then turned off. Air braking would slow the swing down, and auto-rotation would fight the tilt I apply myself. Both are restored on release.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="container section" id="swing">
+      <h2>4. Swing physics</h2>
+      <p class="in-short">The character keeps its normal falling movement with gravity and air control. Every frame, if the player is further from the anchor than the rope length, the Blueprint pulls them back onto the circle and removes the velocity that would stretch the rope. That's what makes it swing.</p>
+
+      <figure>
+        <img src="../assets/img/rope-physics.jpg" alt="Blueprint nodes for the rope constraint: distance check, dot product, velocity correction and Set Actor Location" width="1400" height="710" loading="lazy">
+        <figcaption>The rope constraint: distance check, Dot, velocity correction and Set Actor Location with sweep.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>The same logic written as pseudo-code, to make the graph easier to follow:</p>
+<pre class="code"><code>// every frame while swinging
+offset = player.location - anchor.location
+if (length(offset) &gt;= ropeLength)            // rope is tight
+{
+    dir = normalize(offset)
+    outward = dot(velocity, dir)
+    if (outward &gt; 0)
+        velocity -= dir * outward            // remove the part that stretches the rope
+
+    player.location = anchor.location + dir * ropeLength   // with sweep
+    if (the sweep hit something)
+        releaseRope()                        // "Path blocked"
+}
+
+velocity *= 1 - swingDamping * deltaTime     // slowly lose energy
+player.rotation = RInterpTo(player.rotation,
+    MakeRotFromZX(anchor - player, forward), deltaTime, tiltSpeed)</code></pre>
+        <h3>Why it's done this way</h3>
+        <ul>
+          <li>When the player is closer than the rope length, nothing happens. The rope only acts when it's tight, like a real rope, so you can fall a bit before it catches you.</li>
+          <li>Velocity pointing towards the anchor is kept. Only the outward part is removed, so the player is never pushed away from the anchor.</li>
+          <li>Set Actor Location uses a sweep. If the correction would push the player into a wall, the rope is released instead of clipping through it.</li>
+          <li>Swing Damping (0.1) makes the swing lose a little energy every second, so it doesn't swing forever.</li>
+          <li>The character tilts to line up with the rope (Tilt Speed 6), so the body hangs from the hand instead of staying upright.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container section" id="release">
+      <h2>5. Letting go</h2>
+      <p class="in-short">Pressing E again resets the tilt, restores the movement settings, launches the player with their swing velocity times 1.2 and hides the cable.</p>
+
+      <figure>
+        <img src="../assets/img/rope-release.jpg" alt="Blueprint nodes for releasing the rope: Launch Character, hiding the cable and showing feedback" width="1400" height="286" loading="lazy">
+        <figcaption>Launch Character with the swing velocity, then the cable is hidden and the prompt goes back to "[E] Grab".</figcaption>
+      </figure>
+
+      <div class="prose">
+        <ul>
+          <li>The rotation is reset to keep only the yaw, so the character lands upright and facing the same way.</li>
+          <li><strong>Launch Character</strong> with velocity &times; Launch Strength (1.2) and both overrides on. Letting go at the bottom of the swing throws you forward, which is the reward for timing the release.</li>
+          <li>If the player already left the detection sphere while swinging, the point turns off right after.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container section" id="feedback">
+      <h2>6. Visual feedback</h2>
+      <p class="in-short">One custom event, ShowFeedback, receives a message and a colour and updates the text, the light and the glowing mesh together. Yellow means ready, blue means swinging and red means blocked.</p>
+      <div class="prose">
+        <p>Every part of the graph that needs to change the look of the point calls the same event, so the text, light and material can never get out of sync. The prompts and colours are variables, which makes them easy to change or translate.</p>
+      </div>
+    </section>
+
+    <nav class="container section project-nav" aria-label="Other projects">
+      <a class="btn btn-outline" href="lawbot.html">&larr; LawBot</a>
+      <a class="btn btn-outline" href="matrix-tunnel.html">The Matrix tunnel &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 António Dias</p>
+      <ul class="footer-links">
+        <li><a href="mailto:topepereiradias@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/ant%C3%B3nio-dias-7a324a388/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://gentle-blob-studios.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

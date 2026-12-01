@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The waterfall tunnel scene from The Matrix recreated in Unreal Engine 5.8, with Niagara water effects, wet ground, puddles and reflections.">
+  <title>The Matrix tunnel | António Dias</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&amp;display=swap">
+  <link rel="stylesheet" href="../css/normalize.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html" aria-label="António Dias, home page">AD</a>
+      <nav aria-label="Main menu">
+        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-list" id="menu">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#projects" class="ativo">Projects</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../skills.html">Skills</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="container project-header">
+      <a class="back-link" href="../index.html#projects">&larr; All projects</a>
+      <h1>The Matrix tunnel</h1>
+      <p class="lead">The waterfall tunnel scene from The Matrix, recreated in Unreal Engine 5.8 for the VFX for Games course. The brief asked for five effects: a waterfall, a splash, wet asphalt, puddles and reflections. I made all of them, plus the materials and the tunnel itself.</p>
+      <ul class="tags">
+        <li>Unreal Engine 5.8</li>
+        <li>Niagara</li>
+        <li>Materials</li>
+        <li>Solo</li>
+      </ul>
+    </div>
+
+    <div class="container project-hero">
+      <figure>
+        <img src="../assets/img/vfx-tunel.jpg" alt="Wide view of the tunnel with the waterfall at the end and a car parked by the wall" width="1400" height="586">
+        <figcaption>The final scene, shot with a 35 mm cine camera in a cinema format.</figcaption>
+      </figure>
+    </div>
+
+    <section class="container section" aria-labelledby="overview">
+      <div class="summary-grid">
+        <div>
+          <h2 id="overview">Overview</h2>
+          <p>My reference was the shot in the film where a car stops in a tunnel and a wall of water falls at the far end. The goal was to get close to that mood: a dark, wet tunnel, a heavy curtain of water, red tail lights reflected on the ground and the green tint the film is known for.</p>
+          <p>All the assets are organised in one folder with consistent prefixes (T_ textures, M_ materials, MI_ material instances, SM_ meshes, NS_ Niagara systems, NE_ emitters), so anyone opening the project can find things.</p>
+
+          <h3>Everything I worked on</h3>
+          <ol class="contrib-list">
+            <li><a href="#waterfall">Waterfall and splash</a>: two Niagara systems, five emitters</li>
+            <li><a href="#ground">Wet asphalt and puddles</a>: blending dry and wet materials</li>
+            <li><a href="#reflections">Reflections</a>: the wet floor reflecting the lights</li>
+            <li><a href="#lighting">Light, fog and camera</a>: the Matrix colour and the framing</li>
+            <li><a href="#process">Process</a>: how the scene was built, step by step</li>
+          </ol>
+        </div>
+
+        <aside class="box" aria-label="Project details">
+          <dl class="facts">
+            <dt>Type</dt>
+            <dd>University project, individual</dd>
+            <dt>Course</dt>
+            <dd>VFX for Games</dd>
+            <dt>Engine</dt>
+            <dd>Unreal Engine 5.8</dd>
+            <dt>Tools used</dt>
+            <dd>Niagara, Material Editor, Post Process</dd>
+            <dt>Performance</dt>
+            <dd>Above 30 fps (about 60 fps on an RTX 4060)</dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container section" id="waterfall">
+      <h2>1. Waterfall and splash</h2>
+      <p class="in-short">The waterfall is three layers of particles plus planes with a falling water material behind them. Where it hits the ground, a second system makes splashes and low mist.</p>
+
+      <figure>
+        <img src="../assets/img/vfx-cascata.jpg" alt="Close-up of the waterfall with drops and mist" width="1400" height="586" loading="lazy">
+        <figcaption>Drops, mist and the base of the waterfall.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h3>Waterfall (NS_Waterfall)</h3>
+        <ul>
+          <li><strong>Falling drops:</strong> particles spawned along the top, pushed down and pulled by gravity. The sprites are velocity aligned, so each drop stretches into a streak in the direction it falls.</li>
+          <li><strong>A second layer of drops</strong> further back, to give the curtain depth.</li>
+          <li><strong>Mist:</strong> large sprites that fade in and out.</li>
+          <li>Behind the particles, planes with a material of water streaks moving down. They fill the gaps between drops and make the curtain look thick.</li>
+        </ul>
+
+        <h3>Splash (NS_Splash)</h3>
+        <ul>
+          <li><strong>Splash crowns:</strong> small open cylinders on the ground (mesh particles) with a splash texture, which grow and fade.</li>
+          <li><strong>Ground mist:</strong> a low layer of mist along the floor.</li>
+        </ul>
+      </div>
+
+      <h3>Inside the Niagara system</h3>
+      <div class="split">
+        <figure>
+          <img src="../assets/img/vfx-niagara-overview.jpg" alt="Niagara system overview with three emitters: WaterfallDrops, WaterfallDropsBack and WaterfallMist, and their module stacks" width="1112" height="874" loading="lazy">
+          <figcaption>NS_Waterfall: the two drop emitters and the mist emitter, with their module stacks.</figcaption>
+        </figure>
+        <div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="note">NE_WaterfallDrops, the front layer</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Module</th>
+                  <th scope="col">Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Spawn Rate</td>
+                  <td>18,000 per second</td>
+                </tr>
+                <tr>
+                  <td>Shape Location</td>
+                  <td>Box 40 &times; 1900 &times; 10 cm, 9.8 m up</td>
+                </tr>
+                <tr>
+                  <td>Add Velocity</td>
+                  <td>650 to 900 cm/s down, a little random sideways</td>
+                </tr>
+                <tr>
+                  <td>Gravity Force</td>
+                  <td>&minus;980</td>
+                </tr>
+                <tr>
+                  <td>Drag</td>
+                  <td>0.25</td>
+                </tr>
+                <tr>
+                  <td>Sprite Renderer</td>
+                  <td>MI_WaterDrop, velocity aligned</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <figure>
+        <img src="../assets/img/vfx-niagara-modules.jpg" alt="Details panels of the Spawn Rate, Shape Location and Add Velocity modules" width="1400" height="502" loading="lazy">
+        <figcaption>The Spawn Rate, Shape Location and Add Velocity modules of the front drops.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <ul>
+          <li>The spawn shape is a long, thin box along the top of the tunnel, so the drops start as one wide curtain instead of from a point.</li>
+          <li>The drops already start falling fast, and a small random sideways velocity keeps them from looking like perfect vertical lines.</li>
+          <li>Gravity plus drag means they speed up, but not forever, which looks more like falling water.</li>
+          <li>Velocity aligned sprites stretch along the direction of movement. That's what turns each particle into a streak of water instead of a dot.</li>
+        </ul>
+
+        <h3>The water curtain material (M_WaterCurtain)</h3>
+        <p>The planes behind the drops use a material with two layers of water streaks that scroll down at different speeds and sizes. Because they move at different rates, the curtain never looks like one texture sliding down.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Parameter</th>
+              <th scope="col">Layer 1</th>
+              <th scope="col">Layer 2</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Scroll speed</td>
+              <td>&minus;1.6</td>
+              <td>&minus;2.3</td>
+            </tr>
+            <tr>
+              <td>Tiling (U &times; V)</td>
+              <td>6 &times; 1.5</td>
+              <td>11 &times; 2.5</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p>A third, larger "cluster" mask (tiling 2.5) breaks the streaks into thicker and thinner areas. The curtain also has some emissive glow (3, with a base of 0.6) and 45% opacity, so it picks up the light of the lamps behind it.</p>
+      </div>
+    </section>
+
+    <section class="container section" id="ground">
+      <h2>2. Wet asphalt and puddles</h2>
+      <p class="in-short">One ground material mixes dry and wet asphalt. Puddles collect in the low parts of the surface, along the kerb and in the tyre tracks, and inside them the water is dark, mirror-like and moves with the wind.</p>
+
+      <div class="media-grid">
+        <figure>
+          <img src="../assets/img/vfx-chao-seco.jpg" alt="The tunnel with a dry floor" width="1400" height="586" loading="lazy">
+          <figcaption>Dry floor.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/vfx-chao-molhado.jpg" alt="The tunnel with a wet floor and puddles" width="1400" height="586" loading="lazy">
+          <figcaption>Wet floor with puddles.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose">
+        <ul>
+          <li><strong>M_WetGround</strong> blends dry asphalt with a wet version that is darker, shinier and smoother.</li>
+          <li><strong>Puddles</strong> come from a mask texture with irregular, natural shapes. Inside them the material is dark and reflective, with a soft ripple.</li>
+          <li><strong>M_WetConcrete</strong> on the walls and ceiling: concrete with streaks of running water.</li>
+        </ul>
+
+        <h3>Inside the material</h3>
+        <p>M_WetGround has 229 nodes, so I exposed everything as parameters, organised in groups. That way I could tune the look in the level without opening the graph.</p>
+      </div>
+
+      <div class="split">
+        <figure>
+          <img src="../assets/img/vfx-material-params.jpg" alt="The material's parameter panel, with the Dry and Puddles groups and their values" width="1106" height="540" loading="lazy">
+          <figcaption>The parameter groups in the material editor.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/vfx-material-graph.jpg" alt="The end of the material graph: Lerp nodes blending dry and wet values into Base Color, Specular, Roughness and Normal" width="1400" height="916" loading="lazy">
+          <figcaption>The end of the graph: Lerps between dry and wet feed Base Color, Specular, Roughness and Normal.</figcaption>
+        </figure>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Group</th>
+              <th scope="col">What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>UV</td>
+              <td>The textures tile in world space every 300 cm, so they keep the same scale on every piece of road.</td>
+            </tr>
+            <tr>
+              <td>Dry</td>
+              <td>Tint and roughness of the dry asphalt.</td>
+            </tr>
+            <tr>
+              <td>Wet</td>
+              <td>Wetness 0.85: the surface gets darker, its roughness drops to a quarter and its normal map is flattened by half, because water fills the small bumps. Close to the camera (from 3 m, over 9 m) it uses its own roughness and specular values.</td>
+            </tr>
+            <tr>
+              <td>Puddles</td>
+              <td>The puddle mask is combined with the asphalt height map, so water settles in the low parts. Extra water runs along the kerb (a 70 cm strip) and in tyre tracks 165 cm apart. Inside, roughness is 0.02, almost a mirror, with a darker fringe around the edge.</td>
+            </tr>
+            <tr>
+              <td>Ripples</td>
+              <td>An animated ripple normal map played as a flipbook at 22 frames per second, 120 cm in size.</td>
+            </tr>
+            <tr>
+              <td>Waves</td>
+              <td>Two noise normal maps (220 cm and 410 cm) scrolling in different directions and speeds, combined with Blend Angle Corrected Normals, like wind moving the water.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="container section" id="reflections">
+      <h2>3. Reflections</h2>
+      <p class="in-short">Screen Space Reflections make the wet floor and the puddles reflect the waterfall, the street lights and the car's red tail lights.</p>
+
+      <figure>
+        <img src="../assets/img/vfx-puddles.jpg" alt="Close-up of puddles reflecting the car's red tail lights" width="1400" height="586" loading="lazy">
+        <figcaption>Puddles with the wind ripple and the reflection of the tail lights.</figcaption>
+      </figure>
+    </section>
+
+    <section class="container section" id="lighting">
+      <h2>4. Light, fog and camera</h2>
+      <p class="in-short">Glowing planes behind the waterfall fake the street lamps and a traffic light. Blue-green fog and a LUT give the Matrix colour, and a 35 mm cine camera frames the shot like the film.</p>
+
+      <div class="split">
+        <figure>
+          <img src="../assets/img/vfx-capa.jpg" alt="The car parked in the tunnel in front of the waterfall" width="1042" height="586" loading="lazy">
+          <figcaption>The main shot, with the lamps glowing behind the water.</figcaption>
+        </figure>
+        <div class="prose">
+          <ul>
+            <li>Emissive planes behind the waterfall for the lamps and the traffic light, plus a few real lights.</li>
+            <li>A Post Process volume with manual exposure, blue-green fog and a LUT for the Matrix tone.</li>
+            <li>A Cine Camera with a 35 mm lens in a cinema aspect ratio.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" id="process">
+      <h2>5. Process</h2>
+      <p class="in-short">I built the scene in layers: first the space and the lights, then the water curtain, then the Niagara particles, and then the final polish.</p>
+
+      <div class="media-grid">
+        <figure>
+          <img src="../assets/img/vfx-step-1.jpg" alt="Step 1: empty tunnel with the car and lights" width="1400" height="586" loading="lazy">
+          <figcaption>1. Tunnel, car and lights.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/vfx-step-2.jpg" alt="Step 2: the water curtain planes added" width="1400" height="586" loading="lazy">
+          <figcaption>2. The water curtain.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/vfx-step-3.jpg" alt="Step 3: first Niagara tests with heavy mist" width="1400" height="586" loading="lazy">
+          <figcaption>3. First Niagara tests.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/vfx-step-4.jpg" alt="Step 4: the final result" width="1400" height="586" loading="lazy">
+          <figcaption>4. Final result.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="container section" id="credits">
+      <h2>Credits</h2>
+      <div class="prose">
+        <ul>
+          <li>Car: "Phoenix 455 '71 - Low poly model" by Daniel Zhabotinsky (Sketchfab, CC BY 4.0).</li>
+          <li>Asphalt and concrete textures from Poly Haven (CC0), including "Worn Asphalt" and "Concrete Wall 006".</li>
+          <li>Effects, materials and the tunnel: made by me.</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="container section project-nav" aria-label="Other projects">
+      <a class="btn btn-outline" href="game-engines.html">&larr; Game Engines project</a>
+      <a class="btn btn-outline" href="leaning-tower.html">Leaning tower &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 António Dias</p>
+      <ul class="footer-links">
+        <li><a href="mailto:topepereiradias@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/ant%C3%B3nio-dias-7a324a388/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://gentle-blob-studios.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

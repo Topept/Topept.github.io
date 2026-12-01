@@ -92,6 +92,11 @@ main {
   flex-grow: 1;
 }
 
+/* Ao saltar para uma secção, o título não fica tapado pelo cabeçalho fixo */
+[id] {
+  scroll-margin-top: 84px;
+}
+
 .container {
   max-width: 1040px;
   margin: 0 auto;
@@ -328,25 +333,6 @@ main {
   font-size: 1.2rem;
 }
 
-.feature {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  overflow: hidden;
-  background-color: var(--caixa);
-  border: 1px solid var(--linha);
-  border-radius: 10px;
-}
-
-/* A imagem ocupa a altura toda do card e corta as pontas se for preciso */
-.feature img {
-  height: 100%;
-  object-fit: cover;
-}
-
-.feature-body {
-  padding: 32px;
-}
-
 .caixa-contacto {
   display: flex;
   flex-wrap: wrap;
@@ -394,6 +380,7 @@ main {
   gap: 24px;
 }
 
+/* O cartão inteiro é um link para a página do projeto */
 .project-card {
   display: flex;
   flex-direction: column;
@@ -401,19 +388,21 @@ main {
   background-color: var(--caixa);
   border: 1px solid var(--linha);
   border-radius: 10px;
-  cursor: pointer;
+  color: var(--texto);
+  text-decoration: none;
   transition: border-color 0.2s;
 }
 
 .project-card:hover {
   border-color: var(--destaque);
+  color: var(--texto);
 }
 
 .project-card.escondido {
   display: none;
 }
 
-.project-card h2 {
+.project-card h3 {
   font-size: 1.25rem;
 }
 
@@ -428,108 +417,14 @@ main {
   color: var(--cinzento);
 }
 
-.card-btn {
-  align-self: flex-start;
+.card-more {
   margin-top: auto;
-  padding: 0;
-  background: none;
-  border: 0;
   color: var(--destaque);
   font-weight: 600;
-  cursor: pointer;
 }
 
-.card-btn:hover {
+.project-card:hover .card-more {
   text-decoration: underline;
-}
-
-/* Modal */
-.modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  padding: 20px;
-  background-color: rgba(0, 0, 0, 0.75);
-}
-
-.modal[hidden] {
-  display: none;
-}
-
-.modal-box {
-  position: relative;
-  width: 100%;
-  max-width: 760px;
-  max-height: 90vh;
-  overflow-y: auto;
-  padding: 32px;
-  background-color: var(--caixa);
-  border: 1px solid var(--linha);
-  border-radius: 10px;
-  animation: modal-in 0.25s ease;
-}
-
-@keyframes modal-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.modal-box h2 {
-  padding-right: 48px;
-}
-
-.modal-close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 40px;
-  height: 40px;
-  background: none;
-  border: 1px solid var(--linha);
-  border-radius: 6px;
-  color: var(--texto);
-  font-size: 1.5rem;
-  line-height: 1;
-  cursor: pointer;
-  transition: border-color 0.2s;
-}
-
-.modal-close:hover {
-  border-color: var(--destaque);
-}
-
-/* Para a página não fazer scroll por trás do modal */
-body.modal-open {
-  overflow: hidden;
-}
-
-.modal-gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin: 24px 0;
-}
-
-/* Galerias de 4 imagens ficam em 2x2, também no telemóvel */
-.modal-gallery.two-columns {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.modal-gallery img {
-  border-radius: 6px;
 }
 
 .note {
@@ -537,34 +432,202 @@ body.modal-open {
   font-size: 0.9rem;
 }
 
-.project-video {
-  width: 100%;
-  margin: 24px 0;
-  border-radius: 6px;
+/* Página de cada projeto */
+.project-header {
+  padding-top: 48px;
 }
 
-/* Para quando o vídeo vier do YouTube em vez de um ficheiro */
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--cinzento);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--texto);
+}
+
+.lead {
+  max-width: 62ch;
+  color: var(--cinzento);
+  font-size: 1.2rem;
+}
+
+.project-hero {
+  margin-top: 8px;
+}
+
+.project-hero video,
+.project-hero img,
+.project-video {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* Vídeo do YouTube: o iframe não tem altura própria */
 iframe.project-video {
   height: auto;
   aspect-ratio: 16 / 9;
   border: 0;
 }
 
-.detalhes {
+.summary-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 16px 20px;
-  margin: 0 0 24px;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: 1.6fr 1fr;
+  align-items: start;
+  gap: 40px;
+}
+
+.facts {
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--cinzento);
+  font-size: 0.85rem;
+}
+
+.facts dd {
+  margin: 0 0 14px;
   font-weight: 600;
 }
 
-.detalhes span {
-  display: block;
+.facts dd:last-child {
+  margin-bottom: 0;
+}
+
+.contrib-list {
+  margin: 0 0 16px;
+  padding-left: 1.4em;
+}
+
+.contrib-list li {
+  margin-bottom: 6px;
   color: var(--cinzento);
-  font-size: 0.85rem;
-  font-weight: 400;
+}
+
+.contrib-list a {
+  font-weight: 600;
+}
+
+/* Resumo de cada secção, para quem só tem 5 minutos */
+.in-short {
+  max-width: 70ch;
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  background-color: var(--caixa);
+  border-left: 3px solid var(--destaque);
+  border-radius: 0 6px 6px 0;
+}
+
+.prose {
+  max-width: 70ch;
+}
+
+.prose h3 {
+  margin-top: 1.6em;
+}
+
+.prose ul {
+  padding-left: 1.2em;
+}
+
+.prose li {
+  margin-bottom: 6px;
+}
+
+figure {
+  margin: 24px 0;
+}
+
+figure img,
+figure video {
+  width: 100%;
+  border-radius: 6px;
+}
+
+figcaption {
+  margin-top: 8px;
+  color: var(--cinzento);
+  font-size: 0.9rem;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.media-grid figure {
+  margin: 0;
+}
+
+/* Texto de um lado, imagem ou vídeo do outro */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 32px;
+}
+
+.split figure {
+  margin-top: 0;
+}
+
+/* Sem isto uma tabela larga alarga a coluna em vez de fazer scroll dentro dela */
+.split > *,
+.summary-grid > *,
+.media-grid > * {
+  min-width: 0;
+}
+
+.code {
+  max-width: 100%;
+  margin: 16px 0 24px;
+  padding: 16px;
+  overflow-x: auto;
+  background-color: var(--caixa);
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.data-table {
+  width: 100%;
+  max-width: 70ch;
+  margin: 16px 0 24px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--linha);
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table th {
+  color: var(--cinzento);
+  font-weight: 600;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.project-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 /* Sobre */
@@ -843,20 +906,20 @@ iframe.project-video {
     height: 120px;
   }
 
-  .feature,
   .about-grid,
   .skills-grid,
   .contact-grid,
-  .modal-gallery {
+  .summary-grid,
+  .split,
+  .media-grid {
     grid-template-columns: 1fr;
   }
 
-  .feature-body,
   .box {
     padding: 24px 20px;
   }
 
-  .modal-box {
-    padding: 24px 20px;
+  .project-header {
+    padding-top: 32px;
   }
 }

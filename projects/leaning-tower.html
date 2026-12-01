@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A stylised leaning tower modelled and hand-painted in Blender for the 3D Modelling course. 2,166 triangles, two hand-painted texture sets.">
+  <title>Leaning tower | António Dias</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&amp;display=swap">
+  <link rel="stylesheet" href="../css/normalize.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html" aria-label="António Dias, home page">AD</a>
+      <nav aria-label="Main menu">
+        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-list" id="menu">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#projects" class="ativo">Projects</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../skills.html">Skills</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="container project-header">
+      <a class="back-link" href="../index.html#projects">&larr; All projects</a>
+      <h1>Leaning tower</h1>
+      <p class="lead">A stylised leaning tower on a small island, modelled and hand-painted in Blender for the 3D Modelling course. It was a pair project: each of us modelled one figure and then we joined both in one scene. The tower is my part.</p>
+      <ul class="tags">
+        <li>Blender</li>
+        <li>3D modelling</li>
+        <li>Hand-painted textures</li>
+        <li>Team of 2</li>
+      </ul>
+    </div>
+
+    <div class="container project-hero">
+      <figure>
+        <img src="../assets/img/torre-frente.jpg" alt="Front render of the leaning tower on a grassy island" width="1280" height="720">
+        <figcaption>Front render of the finished tower.</figcaption>
+      </figure>
+    </div>
+
+    <section class="container section" aria-labelledby="overview">
+      <div class="summary-grid">
+        <div>
+          <h2 id="overview">Overview</h2>
+          <p>We had to model a figure from a reference image, invent the side that the reference doesn't show, unwrap it, texture it and render it. My classmate made a castle gate and I made the tower. Merging the two into the final scene, the Sketchfab upload and the report were done together.</p>
+
+          <h3>Everything I worked on</h3>
+          <ol class="contrib-list">
+            <li><a href="#modelling">Modelling</a>: the tower and the island, low poly</li>
+            <li><a href="#back">The back side</a>: three new elements I designed</li>
+            <li><a href="#textures">UVs and hand-painted textures</a>: two 2048 texture sets</li>
+            <li><a href="#renders">Renders</a>: four views of the final model</li>
+          </ol>
+        </div>
+
+        <aside class="box" aria-label="Project details">
+          <dl class="facts">
+            <dt>Type</dt>
+            <dd>University project, team of 2</dd>
+            <dt>Course</dt>
+            <dd>3D Modelling</dd>
+            <dt>My part</dt>
+            <dd>The tower: modelling, back side, UVs, textures and renders</dd>
+            <dt>Tool</dt>
+            <dd>Blender</dd>
+            <dt>Triangles</dt>
+            <dd>2,166 (tower and island)</dd>
+            <dt>Textures</dt>
+            <dd>2 sets of 2048 &times; 2048</dd>
+          </dl>
+          <div class="button-row">
+            <a class="btn" href="https://skfb.ly/pQtCu" target="_blank" rel="noopener noreferrer">View in 3D on Sketchfab</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container section" id="modelling">
+      <h2>1. Modelling</h2>
+      <p class="in-short">I built the tower from the biggest shapes to the smallest, and left the small details to the textures to keep the triangle count low.</p>
+
+      <figure>
+        <img src="../assets/img/tower-progression.jpg" alt="Four stages of the model: the tower body, the door and base, the top, and the island" width="1306" height="288" loading="lazy">
+        <figcaption>Modelling order: body, door and base, top, island.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <ol>
+          <li>The body of the tower, with the windows and the broken edges.</li>
+          <li>The base, the door with its golden frame and the steps.</li>
+          <li>The top: crown, roof, spire and flag.</li>
+          <li>The island, with the wall, rocks, spikes and grass.</li>
+        </ol>
+        <p>Bricks, roof tiles and cracks are not modelled. They are painted in the texture and the normal map, to save triangles. The whole tower and island ended up at 2,166 triangles.</p>
+      </div>
+
+      <div class="split">
+        <figure>
+          <img src="../assets/img/tower-wireframe.jpg" alt="Clay render of the tower with its wireframe, showing large flat faces on the walls and more edges on the roof and spire" width="720" height="1072" loading="lazy">
+          <figcaption>Clay and wireframe render from the scene camera. The walls are a few big faces; the triangles go where the silhouette needs them.</figcaption>
+        </figure>
+        <div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="note">Where the 2,166 triangles go</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Part</th>
+                  <th scope="col">Triangles</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Tower body</td><td>620</td></tr>
+                <tr><td>Island</td><td>548</td></tr>
+                <tr><td>Crown</td><td>144</td></tr>
+                <tr><td>Spire</td><td>126</td></tr>
+                <tr><td>Roof tiles</td><td>120</td></tr>
+                <tr><td>Roof</td><td>112</td></tr>
+                <tr><td>Back door</td><td>79</td></tr>
+                <tr><td>Lantern</td><td>72</td></tr>
+                <tr><td>Roof ring</td><td>64</td></tr>
+                <tr><td>Steps</td><td>50</td></tr>
+                <tr><td>Base trim</td><td>48</td></tr>
+                <tr><td>Door frame</td><td>47</td></tr>
+                <tr><td>Flag</td><td>40</td></tr>
+                <tr><td>Wooden supports</td><td>36</td></tr>
+                <tr><td>Door gold ring</td><td>36</td></tr>
+                <tr><td>Door spikes (3)</td><td>24</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Counted from the .blend file. The tower body has the most because of the broken edges and the window frames cut into it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" id="back">
+      <h2>2. The back side</h2>
+      <p class="in-short">The reference only shows the front, so I designed the back: a simple wooden door, a golden lantern on the wall and wooden supports holding the tower up on the side it leans towards.</p>
+
+      <div class="media-grid">
+        <figure>
+          <img src="../assets/img/tower-back-wip.jpg" alt="The back of the tower in Blender, untextured and textured" width="1306" height="406" loading="lazy">
+          <figcaption>The back side in Blender, before and after texturing.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/torre-tras.jpg" alt="Render of the back of the tower with the wooden door and supports" width="1280" height="720" loading="lazy">
+          <figcaption>Final render of the back.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="container section" id="textures">
+      <h2>3. UVs and hand-painted textures</h2>
+      <p class="in-short">I painted the textures by hand in Blender's Texture Paint, in two 2048 &times; 2048 sets: one for the tower and one for the scenery.</p>
+
+      <figure>
+        <img src="../assets/img/tower-uvs.jpg" alt="UV layouts over the painted textures: tower on the left, scenery on the right" width="1400" height="696" loading="lazy">
+        <figcaption>UVs over the textures: tower (left) and scenery (right).</figcaption>
+      </figure>
+
+      <div class="prose">
+        <ul>
+          <li>Each set has Base Color, Normal, Roughness and Metallic maps.</li>
+          <li>At first I added a lot of grass planes, but they used too many triangles, so I deleted most of them. That's why the texture has more painted grass than the model uses.</li>
+          <li>At the end I cleaned the textures and removed the paint left over from parts of the model that no longer existed.</li>
+        </ul>
+
+        <h3>The four maps of the tower</h3>
+      </div>
+
+      <figure>
+        <img src="../assets/img/tower-texture-maps.jpg" alt="The tower's four texture maps side by side: base color, normal, roughness and metallic" width="1920" height="480" loading="lazy">
+        <figcaption>Base Color, Normal, Roughness and Metallic for the tower set.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <ul>
+          <li>The <strong>Metallic</strong> map is black everywhere except the gold parts (door frame, roof trims, lantern), so only those reflect like metal.</li>
+          <li>The <strong>Roughness</strong> map keeps the stone and wood matte and makes the gold and the roof tiles a bit shinier.</li>
+          <li>The <strong>Normal</strong> map carries the bricks, tiles and cracks that aren't in the geometry.</li>
+        </ul>
+        <p>Both materials (tower and scenery) use the same simple setup in Blender: a Principled BSDF with Base Color, Metallic and Roughness plugged in directly, and the normal map going through a Normal Map node. Keeping the setup standard means the model exports cleanly to Sketchfab or a game engine.</p>
+      </div>
+    </section>
+
+    <section class="container section" id="renders">
+      <h2>4. Renders</h2>
+      <div class="media-grid">
+        <figure>
+          <img src="../assets/img/torre-frente.jpg" alt="The tower seen from the front" width="1280" height="720" loading="lazy">
+          <figcaption>Front.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/torre-direita.jpg" alt="The tower seen from the right" width="1280" height="720" loading="lazy">
+          <figcaption>Right.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/torre-esquerda.jpg" alt="The tower seen from the left" width="1280" height="720" loading="lazy">
+          <figcaption>Left.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/torre-tras.jpg" alt="The tower seen from the back" width="1280" height="720" loading="lazy">
+          <figcaption>Back.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="container section" id="next">
+      <h2>What I would do differently</h2>
+      <div class="prose">
+        <p>I really enjoyed this project. The main thing I'd change is my planning: I worked on parts of it in a rush, when they deserved more time. It's something I'm actively working on.</p>
+      </div>
+    </section>
+
+    <nav class="container section project-nav" aria-label="Other projects">
+      <a class="btn btn-outline" href="matrix-tunnel.html">&larr; The Matrix tunnel</a>
+      <a class="btn btn-outline" href="portfolio.html">This portfolio &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 António Dias</p>
+      <ul class="footer-links">
+        <li><a href="mailto:topepereiradias@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/ant%C3%B3nio-dias-7a324a388/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://gentle-blob-studios.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
