@@ -60,15 +60,22 @@
               <li>C#</li>
               <li>Individual</li>
             </ul>
-            <p>Protótipo de combate 3D em que a mecânica principal é o parry.</p>
+            <p>Protótipo de combate tático em 3D, feito em Unity, à volta do parry.</p>
             <button class="card-btn" type="button">Ver detalhes</button>
           </div>
 
           <div class="project-details" hidden>
-            <p>Um protótipo curto de combate numa arena: três vagas de inimigos e uns dois minutos de jogo. Quis fazer um combate que se percebe só de olhar, por isso todos os ataques inimigos avisam antes de acontecer.</p>
-            <p>O jogador tem um combo de três golpes, um dash com invulnerabilidade e um parry. O Rusher mostra uma barra no chão que vai enchendo antes de investir, e o Sniper tranca a mira antes de disparar. Um parry no momento certo atordoa o Rusher ou devolve o projétil com o dobro do dano. Para não ficar injusto, só dois inimigos podem atacar ao mesmo tempo.</p>
-            <p>Também trabalhei o game feel: hitstop, screen shake com o Cinemachine, flash branco quando alguém leva dano e um pouco de slow motion quando o parry acerta. As animações são do Mixamo e acertei a velocidade de cada golpe para o impacto bater com a hitbox.</p>
-            <p>A primeira versão era difícil demais e o parry não parecia reativo. Depois de testar, aumentei o tempo de aviso dos inimigos, abrandei os projéteis, encurtei a janela do parry e deixei-o cancelar o ataque.</p>
+            <p>Fiz este protótipo em Unity (C#) para o meu portfólio, focado em programação de combate. É uma arena pequena com três vagas de inimigos e acaba-se em um ou dois minutos.</p>
+            <p>O ataque é um combo de três golpes, cada um com a sua janela de dano. O dash tem i-frames, por isso dá para atravessar um ataque se o timing estiver certo. O parry é a mecânica principal: carregar mesmo antes do golpe chegar atordoa o Rusher ou devolve o projétil do Sniper com o dobro do dano.</p>
+            <p>Os inimigos avisam sempre antes de atacar. O Rusher mostra uma barra no chão que vai enchendo até investir e o Sniper tranca a mira antes de disparar, assim quem leva dano percebe porquê. Também limitei a dois os inimigos que podem atacar ao mesmo tempo.</p>
+            <p>Passei bastante tempo a afinar o game feel: hitstop nos impactos, screen shake com o Cinemachine, flash branco quando alguém leva dano e um pouco de slow motion quando o parry acerta. Nos primeiros testes o jogo era difícil demais e o parry não parecia reativo, por isso aumentei o tempo de aviso dos inimigos, abrandei os projéteis e encurtei a janela do parry.</p>
+            <video class="project-video" controls playsinline preload="metadata" poster="assets/img/microarena-parry.jpg" width="1280" height="720">
+              <source src="assets/video/micro-arena-gameplay.mp4" type="video/mp4">
+              O teu browser não consegue mostrar este vídeo.
+            </video>
+            <!-- Alternativa se o vídeo ficar no YouTube: trocar o <video> acima por isto e pôr o ID do vídeo
+            <iframe class="project-video" src="https://www.youtube-nocookie.com/embed/ID_DO_VIDEO" title="Gameplay do Micro Arena" width="1280" height="720" allow="encrypted-media; picture-in-picture; fullscreen" loading="lazy"></iframe>
+            -->
             <div class="modal-gallery">
               <img src="assets/img/microarena-aviso.jpg" alt="Um Rusher a avisar o ataque com uma barra vermelha no chão" width="1280" height="720" loading="lazy">
               <img src="assets/img/microarena-projetil.jpg" alt="Parry a um projétil do Sniper" width="1280" height="720" loading="lazy">
@@ -79,7 +86,7 @@
               <li><span>Linguagem</span> C#</li>
               <li><span>Equipa</span> Individual</li>
             </ul>
-            <p class="note">Fiz este projeto com ajuda de IA (Claude) na escrita do código. O conceito, os testes e as decisões de afinação são meus. Personagens e animações do Mixamo, sons CC0 do OpenGameArt e do Kenney.</p>
+            <p class="note">Personagens e animações do Mixamo, sons CC0 do OpenGameArt e do Kenney.</p>
           </div>
         </article>
 

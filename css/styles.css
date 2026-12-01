@@ -543,6 +543,13 @@ body.modal-open {
   border-radius: 6px;
 }
 
+/* Para quando o vídeo vier do YouTube em vez de um ficheiro */
+iframe.project-video {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
 .detalhes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
