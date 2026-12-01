@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Micro Arena: a 3D tactical combat prototype in Unity built around the parry. Everything I worked on and why.">
+  <meta name="description" content="Micro Arena: a 3D tactical combat prototype in Unity built around the parry. Parry, enemy design, attack tokens, game feel and the player controller.">
   <title>Micro Arena | António Dias</title>
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +27,7 @@
         </button>
         <ul class="nav-list" id="menu">
           <li><a href="../index.html">Home</a></li>
-          <li><a href="../index.html#projects" class="ativo">Projects</a></li>
+          <li><a href="../index.html#projects" class="active">Projects</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../skills.html">Skills</a></li>
           <li><a href="../contact.html">Contact</a></li>
@@ -64,30 +64,15 @@
       <div class="summary-grid">
         <div>
           <h2 id="overview">Overview</h2>
-          <p>I made Micro Arena on my own for my portfolio. I wanted a project about gameplay programming and combat design, not about content, so I kept the scope small on purpose and spent the time on how the fight feels and how easy it is to read.</p>
-          <p>Three ideas guided every decision:</p>
+          <p>Micro Arena is my personal project for my portfolio, focused on combat design and gameplay programming. I did the design and direction, made the architecture decisions, playtested it and tuned the game feel. I used AI tools to speed up writing the code and prototyping.</p>
+          <p>This page goes deep on four systems:</p>
           <ul class="contrib-list">
-            <li><strong>Readability.</strong> Every enemy attack warns you with an image and a sound. When you get hit, it should feel like your mistake, not the game's.</li>
-            <li><strong>The parry is the master move.</strong> A short window with a big reward: it stuns, sends projectiles back and resets its own cooldown.</li>
-            <li><strong>Weight on every hit.</strong> Hitstop, screen shake, hit flash, sparks and sound always work together.</li>
+            <li><a href="#parry">Parry</a></li>
+            <li><a href="#enemies">Enemies and attack tokens</a></li>
+            <li><a href="#game-feel">Game feel</a></li>
+            <li><a href="#controller">Player controller</a></li>
           </ul>
-
-          <h3>Everything I worked on</h3>
-          <ol class="contrib-list">
-            <li><a href="#parry">Parry system</a>: window, reward and feedback</li>
-            <li><a href="#player">Player controller</a>: state machine, movement, input buffer, dash with i-frames</li>
-            <li><a href="#combo">Three-hit combo</a>: timings, hitboxes, aim assist</li>
-            <li><a href="#enemies">Enemy AI</a>: the Rusher and the Sniper</li>
-            <li><a href="#waves">Waves and attack tokens</a>: how many enemies can attack at once</li>
-            <li><a href="#arena">Arena</a>: cover, explosive barrels, breakable pillars, NavMesh</li>
-            <li><a href="#game-feel">Game feel</a>: hitstop, shake, flash and slow motion</li>
-            <li><a href="#animation">Animation timing</a>: matching Mixamo animations to the code</li>
-            <li><a href="#audio">Audio</a>: choosing, editing and layering the sounds</li>
-            <li><a href="#ui">UI</a>: HUD, enemy health bars, pause and end screens</li>
-            <li><a href="#tools">Editor tools</a>: scene builder, animation setup, build</li>
-            <li><a href="#tuning">Playtesting and tuning</a>: what changed after playing it</li>
-          </ol>
-          <p class="note">Short on time? Watch the video, then read the highlighted summary at the top of each section. The full reasoning is in the text below each one.</p>
+          <p>The rest is in a short list at the end, under <a href="#also-built">Also built</a>.</p>
         </div>
 
         <aside class="box" aria-label="Project details">
@@ -95,11 +80,9 @@
             <dt>Type</dt>
             <dd>Personal project, solo</dd>
             <dt>My role</dt>
-            <dd>Design, programming, audio editing and UI</dd>
-            <dt>Engine</dt>
-            <dd>Unity 6 (URP), C#</dd>
-            <dt>Unity packages</dt>
-            <dd>Input System, Cinemachine 3, AI Navigation</dd>
+            <dd>Design, direction, architecture decisions, playtesting and game feel tuning</dd>
+            <dt>Tools</dt>
+            <dd>Unity 6 (URP), C#, Input System, Cinemachine 3, AI Navigation, AI coding assistant</dd>
             <dt>Play time</dt>
             <dd>1 to 2 minutes</dd>
             <dt>Year</dt>
@@ -109,8 +92,19 @@
       </div>
     </section>
 
+    <section class="container section" id="design-goal">
+      <h2>Design goal</h2>
+      <!-- TODO: escrever por mim -->
+      <!-- Notas para eu reescrever com as minhas palavras (não publicar assim):
+           - legibilidade: cada ataque inimigo avisa com imagem e som; se levas dano, a culpa é tua
+           - o parry como jogada principal: janela curta, recompensa grande
+           - peso em cada golpe: hitstop, shake, flash, faíscas e som juntos
+           - jogos de referência que usei? -->
+      <p class="placeholder">[Design goal: to be written in my own words, with the games I used as references.]</p>
+    </section>
+
     <section class="container section" id="parry">
-      <h2>1. Parry system</h2>
+      <h2>1. Parry</h2>
       <p class="in-short">Press parry just before a hit lands. Inside a 0.25 second window the hit is cancelled: a Rusher gets stunned, and a projectile flies back at the Sniper faster and with double damage.</p>
 
       <div class="media-grid">
@@ -118,28 +112,27 @@
           <video autoplay muted loop playsinline controls width="1280" height="720">
             <source src="../assets/video/microarena-counter.mp4" type="video/mp4">
           </video>
-          <figcaption>The Rusher's bar fills up, I parry, and then counter-attack while it is stunned.</figcaption>
+          <figcaption>The Rusher's bar fills up, the parry lands, then a counter-attack while it is stunned.</figcaption>
         </figure>
         <figure>
           <video autoplay muted loop playsinline controls width="1280" height="720">
             <source src="../assets/video/microarena-final.mp4" type="video/mp4">
           </video>
-          <figcaption>Final wave: parrying two Rushers one after the other.</figcaption>
+          <figcaption>Final wave: two Rushers parried one after the other.</figcaption>
         </figure>
       </div>
 
       <div class="prose">
-        <h3>What I built</h3>
         <ul>
           <li>An active window of 0.25 s. If nothing hits you, you stay stuck for 0.15 s more, and the parry has a 0.3 s cooldown.</li>
-          <li>A successful parry extends the window by 0.3 s and resets the cooldown, so you can parry two attacks that arrive close together.</li>
-          <li>The reward depends on the attacker. A Rusher is stunned for 1.5 s and pushed back. A projectile is sent back 1.5 times faster and with double damage, now as the player's projectile.</li>
-          <li>Feedback on success: a 0.1 s hitstop, strong screen shake, half-speed slow motion for a quarter of a second, sparks at the shield, a "PARRY!" pop-up and a sound.</li>
-          <li>You can cancel your own attack into a parry while winding up or recovering, but not while your sword's hitbox is active.</li>
+          <li>A successful parry extends the window by 0.3 s and resets the cooldown, so two attacks that arrive close together can both be parried.</li>
+          <li>The reward depends on the attacker. A Rusher is stunned for 1.5 s and pushed back. A projectile goes back 1.5 times faster, with double damage, as the player's projectile.</li>
+          <li>On success: a 0.1 s hitstop, strong screen shake, half-speed slow motion for a quarter of a second, sparks at the shield, a "PARRY!" pop-up and a sound.</li>
+          <li>An attack can be cancelled into a parry while winding up or recovering, but not while the sword's hitbox is active.</li>
         </ul>
 
-        <h3>Why it works this way</h3>
-        <p>The parry is checked inside the <code>Health</code> component, before any damage is applied. That way there is only one place that decides if a hit lands, and the parry script and the damage script never race each other. The parry then looks at who attacked to decide the reward.</p>
+        <h3>Design notes</h3>
+        <p>The parry is checked inside the <code>Health</code> component, before any damage is applied. There is only one place that decides if a hit lands, so the parry script and the damage script never race each other. The parry then looks at who attacked to decide the reward.</p>
 <pre class="code"><code>public bool TakeDamage(DamageInfo info)
 {
     if (IsDead) return false;
@@ -149,23 +142,161 @@
     currentHealth -= info.amount;
     ...
 }</code></pre>
-        <p>The window extension exists because up to two enemies can attack at the same time (see <a href="#waves">attack tokens</a>). Without it, the second hit would land right after a perfect parry, and that feels unfair.</p>
-        <p>Not being able to cancel while the hitbox is active is a deliberate trade-off. Attacking has to be a commitment, otherwise the best strategy is to mash attack and parry at the same time. The button press isn't lost either: it waits in the input buffer and comes out as soon as the hitbox turns off.</p>
-        <p>The window size changed twice during playtesting. At first I made it bigger so fights with several enemies were easier. After more play it didn't feel reactive, so I shortened it to 0.25 s and made the animation start at the moment the shield comes up, so what you see matches the window. The slow motion and the sparks were added at that point too, to make a good parry feel like a reward.</p>
+        <p>The window extension exists because up to two enemies can attack at the same time (see <a href="#enemies">attack tokens</a>). Without it, the second hit would land right after a perfect parry.</p>
+        <p>No cancelling while the hitbox is active is a trade-off: attacking has to be a commitment, or the best strategy becomes mashing attack and parry together. The press isn't lost either. It waits in the input buffer and comes out as soon as the hitbox turns off.</p>
+        <p>The window size changed twice in playtesting. It started bigger, so fights with several enemies were easier. It didn't feel reactive, so it went down to 0.25 s, the animation now starts when the shield comes up, and slow motion and sparks were added to make a good parry feel like a reward.</p>
       </div>
     </section>
 
-    <section class="container section" id="player">
-      <h2>2. Player controller</h2>
-      <p class="in-short">A state machine with six states decides what the player is allowed to do. Button presses are kept for 0.2 s, so a slightly early press is never lost.</p>
+    <section class="container section" id="enemies">
+      <h2>2. Enemies and attack tokens</h2>
+      <p class="in-short">Two enemies that ask for different answers, and a rule that only two of them can attack at the same time, never on the same frame.</p>
+
+      <div class="split">
+        <figure>
+          <video autoplay muted loop playsinline controls width="1280" height="720">
+            <source src="../assets/video/microarena-telegraph.mp4" type="video/mp4">
+          </video>
+          <figcaption>The Rusher's warning bar fills up and locks; the parry stuns it (it flashes white).</figcaption>
+        </figure>
+        <div class="prose">
+          <h3>Rusher</h3>
+          <ul>
+            <li>Chases the player and, when close enough and allowed to attack, starts a 0.9 s warning.</li>
+            <li>A bar on the ground fills up during the warning. In the last 0.3 s the direction locks and the bar changes colour.</li>
+            <li>Then it charges 4 m in 0.25 s and recovers for 1.2 s.</li>
+            <li>It has armour while warning and charging: hits hurt it but don't stop it. Only a parry does.</li>
+          </ul>
+        </div>
+      </div>
 
       <div class="prose">
-        <h3>The state machine</h3>
-        <p>Overlapping actions, like attacking in the middle of a dash, are one of the most common bugs in action games. With the state in one place, the rules are easy to read and easy to change.</p>
+        <p>The bar was added after playtesting. A simple warning shape told you <em>that</em> an attack was coming but not <em>when</em>; a bar that fills up tells you exactly when to parry. The lock at the end lets you step aside if you react early without the Rusher tracking you forever, and the armour makes the parry the right answer instead of hitting it until it stops.</p>
+      </div>
+
+      <div class="split">
+        <div class="prose">
+          <h3>Sniper</h3>
+          <ul>
+            <li>Stays 10 m away, backs off if you get closer than 6 m and moves to a new spot every 1.2 s.</li>
+            <li>Only shoots with a clear line of sight, so pillars work as cover.</li>
+            <li>Aims for 1.4 s with a visible laser line, locked for the last 0.45 s.</li>
+            <li>The projectile travels at 7.5 m/s, slow enough to parry on reaction. A reflected shot is the fastest way to kill the Sniper.</li>
+          </ul>
+        </div>
+        <figure>
+          <video autoplay muted loop playsinline controls width="1280" height="720">
+            <source src="../assets/video/microarena-sniper.mp4" type="video/mp4">
+          </video>
+          <figcaption>The Sniper's aim line, its projectiles and a parried shot.</figcaption>
+        </figure>
+      </div>
+
+      <div class="split">
+        <div>
+          <h3>Waves</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Wave</th>
+                  <th scope="col">Enemies</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>2 Rushers</td></tr>
+                <tr><td>2</td><td>2 Rushers and 1 Sniper</td></tr>
+                <tr><td>3</td><td>3 Rushers and 2 Snipers</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Enemies spawn at least 7 m away from the player, after a one-second marker on the floor. Nothing hits you from off-screen.</p>
+        </div>
+        <figure>
+          <video autoplay muted loop playsinline controls width="1280" height="720">
+            <source src="../assets/video/microarena-waves.mp4" type="video/mp4">
+          </video>
+          <figcaption>Wave 2 starts: the announcement and the spawn markers.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose">
+        <h3>Attack tokens</h3>
+        <p>Before attacking, an enemy has to take a token from the wave manager, and it gives it back when the attack ends. There are two tokens, and two attacks have to start at least 0.8 s apart.</p>
+<pre class="code"><code>public bool TryTakeAttackToken()
+{
+    if (activeAttackers &gt;= maxSimultaneousAttackers) return false;
+    if (Time.time &lt; lastAttackStartTime + minTimeBetweenAttacks) return false;
+
+    activeAttackers++;
+    lastAttackStartTime = Time.time;
+    return true;
+}</code></pre>
+        <p>Without this, five enemies can attack in the same second, which is impossible to read or to parry. With it, the pressure stays high and every attack can still be answered. The 0.8 s gap means two warning bars never finish on the same frame.</p>
+      </div>
+    </section>
+
+    <section class="container section" id="game-feel">
+      <h2>3. Game feel</h2>
+
+      <div class="split">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Event</th>
+                <th scope="col">Hitstop</th>
+                <th scope="col">Shake</th>
+                <th scope="col">Extra</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Normal hit</td><td>0.04 s</td><td>small</td><td>flash, sparks</td></tr>
+              <tr><td>Finisher</td><td>0.06 s</td><td>medium</td><td>more knockback</td></tr>
+              <tr><td>Player hurt</td><td>0.05 s</td><td>strong</td><td>knockback, 0.8 s invulnerable</td></tr>
+              <tr><td>Parry</td><td>0.1 s</td><td>strong</td><td>slow motion, sparks</td></tr>
+              <tr><td>End of the run</td><td>none</td><td>none</td><td>1 s of slow motion</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure>
+          <video autoplay muted loop playsinline controls width="1280" height="720">
+            <source src="../assets/video/microarena-parry.mp4" type="video/mp4">
+          </video>
+          <figcaption>Hit flash, hitstop and a parry with slow motion.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose">
+        <p>Every hit freezes the game for a few hundredths of a second, shakes the camera and flashes the target white. The strength depends on how important the hit is, from a light tap to the parry.</p>
+
+        <h3>One owner for time</h3>
+        <p>Hitstop, slow motion and the pause menu all want to change <code>Time.timeScale</code>. If each one sets it directly they fight: a hitstop ending during a pause would unpause the game. Only one script touches it, and it applies a fixed priority every frame.</p>
+<pre class="code"><code>// pause &gt; hitstop &gt; slow motion &gt; normal
+private void ApplyTimeScale()
+{
+    float now = Time.unscaledTime;
+    if (paused) Time.timeScale = 0f;
+    else if (now &lt; hitStopEndsAt) Time.timeScale = hitStopTimeScale;
+    else if (now &lt; slowMotionEndsAt) Time.timeScale = slowMotionScale;
+    else Time.timeScale = 1f;
+}</code></pre>
+        <ul>
+          <li>The white hit flash swaps materials for 0.08 s in real time, so it still shows during the freeze frame.</li>
+          <li>Screen shake uses Cinemachine Impulse and pushes in the direction of the hit.</li>
+          <li>The HUD animates in unscaled time, so it doesn't freeze with the game.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container section" id="controller">
+      <h2>4. Player controller</h2>
+
+      <div class="prose">
+        <p>A state machine with six states decides what the player can do. Overlapping actions, like attacking in the middle of a dash, are one of the most common bugs in action games, and keeping the state in one place makes the rules easy to read and change.</p>
       </div>
       <div class="table-wrap">
         <table class="data-table">
-          <caption class="note">What each state allows</caption>
           <thead>
             <tr>
               <th scope="col">State</th>
@@ -173,40 +304,19 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>Free</td>
-              <td>Move, attack, dash or parry. If two buttons come in the same frame, the parry wins, then the dash, then the attack.</td>
-            </tr>
-            <tr>
-              <td>Attacking</td>
-              <td>Chain the next strike inside the combo window. Cancel into parry or dash, except while the hitbox is active.</td>
-            </tr>
-            <tr>
-              <td>Dashing</td>
-              <td>Nothing until the dash ends (0.2 s).</td>
-            </tr>
-            <tr>
-              <td>Parrying</td>
-              <td>After a successful parry, attack or dash straight away.</td>
-            </tr>
-            <tr>
-              <td>Stunned</td>
-              <td>Nothing for 0.3 s after taking a hit. The buffer is cleared so old presses don't come out late.</td>
-            </tr>
-            <tr>
-              <td>Dead</td>
-              <td>Nothing.</td>
-            </tr>
+            <tr><td>Free</td><td>Move, attack, dash or parry. If two buttons come in the same frame, parry wins, then dash, then attack.</td></tr>
+            <tr><td>Attacking</td><td>Chain the next strike inside the combo window. Cancel into parry or dash, except while the hitbox is active.</td></tr>
+            <tr><td>Dashing</td><td>Nothing until the dash ends (0.2 s).</td></tr>
+            <tr><td>Parrying</td><td>After a successful parry, attack or dash straight away.</td></tr>
+            <tr><td>Stunned</td><td>Nothing for 0.3 s after a hit. The buffer is cleared so old presses don't come out late.</td></tr>
+            <tr><td>Dead</td><td>Nothing.</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="prose">
-        <h3>Movement</h3>
-        <p>I used a <code>CharacterController</code> instead of a <code>Rigidbody</code>, because I wanted exact control with no physics sliding. Movement is relative to the camera, so "up" on the keyboard or stick is always "up" on the screen. The direction changes instantly and only the speed accelerates. That feels more responsive than realistic inertia, which is what a game like this needs.</p>
-
         <h3>Input buffer</h3>
-        <p>Every attack, dash and parry press is stored with the time it happened and can be used for the next 0.2 s. I used <code>Time.time</code> on purpose: it stops during hitstop, so a press made during a freeze frame doesn't expire before the game can use it.</p>
+        <p>Attack, dash and parry presses are stored with their time and stay usable for 0.2 s, so a press a little too early isn't lost. It uses <code>Time.time</code>, which stops during hitstop, so a press made during a freeze frame doesn't expire before the game can use it.</p>
 <pre class="code"><code>public bool ConsumeAttack()
 {
     if (!PressedRecently(lastAttackPress)) return false;
@@ -220,425 +330,40 @@ private bool PressedRecently(float pressTime)
     return Time.time - pressTime &lt;= bufferWindow;
 }</code></pre>
 
-        <h3>Dash with i-frames</h3>
+        <h3>Movement and dash</h3>
         <ul>
-          <li>4.5 m in 0.2 s, with 0.2 s of invulnerability and a 0.5 s cooldown.</li>
-          <li>The dash starts at twice its average speed and slows down to zero, so it has a strong burst at the start but still covers exactly 4.5 m.</li>
-          <li>The cooldown is checked before the press is used, so a dash pressed a bit too early stays in the buffer and comes out as soon as the cooldown ends.</li>
-          <li>Invulnerability is stored as an "until when" time instead of a true/false value. The dash and the invulnerability after taking damage can then overlap without one switching the other off.</li>
-        </ul>
-
-        <h3>Aiming</h3>
-        <p>With a mouse, attacks go towards the cursor, projected onto a flat plane at the player's height. With a gamepad they follow the right stick, or the movement direction if the stick is centred. Whichever device was used last decides.</p>
-      </div>
-    </section>
-
-    <section class="container section" id="combo">
-      <h2>3. Three-hit combo</h2>
-      <p class="in-short">Three strikes, each with its own damage, timing, forward step and impact strength. The third one is slower and hits harder.</p>
-
-      <div class="split">
-        <div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col">Strike</th>
-                  <th scope="col">Damage</th>
-                  <th scope="col">Length</th>
-                  <th scope="col">Hitbox on</th>
-                  <th scope="col">Next strike from</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>1</td>
-                  <td>20</td>
-                  <td>0.55 s</td>
-                  <td>0.19 to 0.31 s</td>
-                  <td>0.28 s</td>
-                </tr>
-                <tr>
-                  <td>2</td>
-                  <td>20</td>
-                  <td>0.62 s</td>
-                  <td>0.28 to 0.40 s</td>
-                  <td>0.36 s</td>
-                </tr>
-                <tr>
-                  <td>3</td>
-                  <td>35</td>
-                  <td>0.85 s</td>
-                  <td>0.35 to 0.49 s</td>
-                  <td>end of combo</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="note">The finisher also has a longer step forward (0.9 m instead of 0.4 m), more knockback and a longer hitstop.</p>
-        </div>
-        <figure>
-          <img src="../assets/img/microarena-hit.jpg" alt="Red hit sparks on a group of Rushers" width="1280" height="720" loading="lazy">
-          <figcaption>Hit sparks and knockback on a group of Rushers.</figcaption>
-        </figure>
-      </div>
-
-      <div class="prose">
-        <h3>Why the timings live in code</h3>
-        <p>The hit windows are numbers in the Inspector instead of Animation Events. I can tune them while the game is running, and they don't depend on the Mixamo clips, which are read-only. The animations are then adjusted to match these numbers (see <a href="#animation">animation timing</a>).</p>
-
-        <h3>Hitboxes</h3>
-        <p>Each swing keeps a list of what it already hit, so the same enemy can't be damaged twice by one swing even if it stays inside the hitbox for several frames.</p>
-
-        <h3>Aim assist</h3>
-        <p>Aiming with a mouse in a top-down view is imprecise. If an enemy is within 3.5 m and inside a 40 degree cone of where you aim, the swing turns towards it. It's small enough that you still feel in control.</p>
-
-        <h3>Swing sound</h3>
-        <p>The whoosh plays 0.08 s before the hitbox turns on, so the sound matches the blade on screen and not the mouse click.</p>
-      </div>
-    </section>
-
-    <section class="container section" id="enemies">
-      <h2>4. Enemy AI: the Rusher and the Sniper</h2>
-      <p class="in-short">Two enemies that ask for different answers. The Rusher charges at you after a clear warning and can only be interrupted by a parry. The Sniper keeps its distance and shoots slow projectiles that you can send back.</p>
-
-      <div class="split">
-        <figure>
-          <video autoplay muted loop playsinline controls width="1280" height="720">
-            <source src="../assets/video/microarena-telegraph.mp4" type="video/mp4">
-          </video>
-          <figcaption>The Rusher's warning bar fills up, locks, and the parry stuns it (it flashes white).</figcaption>
-        </figure>
-        <div class="prose">
-          <h3>Rusher</h3>
-          <ul>
-            <li>Chases the player and, when close enough and allowed to attack, starts a 0.9 s warning.</li>
-            <li>A bar on the ground fills up during the warning. In the last 0.3 s the direction locks and the bar changes colour.</li>
-            <li>Then it charges 4 m in 0.25 s and recovers for 1.2 s.</li>
-            <li>It has armour while warning and charging: your attacks hurt it but don't stop it. Only a parry does.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="prose">
-        <h3>Why the Rusher works this way</h3>
-        <p>The bar makes the timing predictable: you parry when it's full. I added it after playtesting, because a simple warning shape told you <em>that</em> an attack was coming but not <em>when</em>. The lock at the end means you can step out of the way if you react early, but the Rusher can't track you forever. The armour is there so the parry is the right answer, instead of hitting the Rusher until it stops.</p>
-      </div>
-
-      <div class="split">
-        <div class="prose">
-          <h3>Sniper</h3>
-          <ul>
-            <li>Tries to stay 10 m away, backs off if you get closer than 6 m and moves to a new spot every 1.2 s.</li>
-            <li>Only shoots if it can see you, so pillars work as cover.</li>
-            <li>Aims for 1.4 s with a visible laser line. The aim locks for the last 0.45 s and the line changes.</li>
-            <li>The projectile is slow (7.5 m/s) on purpose, so you can parry it on reaction.</li>
-          </ul>
-          <p>The Sniper makes you move and gives you a reason to aim your parries: a reflected shot is the fastest way to kill it.</p>
-        </div>
-        <figure>
-          <video autoplay muted loop playsinline controls width="1280" height="720">
-            <source src="../assets/video/microarena-sniper.mp4" type="video/mp4">
-          </video>
-          <figcaption>The Sniper's aim line, its projectiles and a parried shot.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="container section" id="waves">
-      <h2>5. Waves and attack tokens</h2>
-      <p class="in-short">Three waves that add enemies step by step. No matter how many enemies are alive, only two can attack at the same time, and never at the exact same moment.</p>
-
-      <div class="split">
-        <div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col">Wave</th>
-                  <th scope="col">Enemies</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>1</td>
-                  <td>2 Rushers</td>
-                </tr>
-                <tr>
-                  <td>2</td>
-                  <td>2 Rushers and 1 Sniper</td>
-                </tr>
-                <tr>
-                  <td>3</td>
-                  <td>3 Rushers and 2 Snipers</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p>Enemies spawn at points at least 7 m away from the player, and a marker appears on the floor one second before they do. You are never hit by something that wasn't on screen.</p>
-        </div>
-        <figure>
-          <video autoplay muted loop playsinline controls width="1280" height="720">
-            <source src="../assets/video/microarena-waves.mp4" type="video/mp4">
-          </video>
-          <figcaption>Wave 2 starts: the announcement and the spawn markers.</figcaption>
-        </figure>
-      </div>
-
-      <div class="prose">
-        <h3>Attack tokens</h3>
-        <p>Before attacking, an enemy has to take a token from the wave manager, and it gives it back when the attack is over. There are only two tokens, and two attacks have to start at least 0.8 s apart.</p>
-<pre class="code"><code>public bool TryTakeAttackToken()
-{
-    if (activeAttackers &gt;= maxSimultaneousAttackers) return false;
-    if (Time.time &lt; lastAttackStartTime + minTimeBetweenAttacks) return false;
-
-    activeAttackers++;
-    lastAttackStartTime = Time.time;
-    return true;
-}</code></pre>
-        <p>Without this, five enemies can attack in the same second, which is impossible to read and impossible to parry. With it, the pressure stays high but every attack can still be answered. The 0.8 s gap means two warning bars never finish on the same frame.</p>
-      </div>
-    </section>
-
-    <section class="container section" id="arena">
-      <h2>6. Arena</h2>
-      <p class="in-short">A small arena with pillars for cover, explosive barrels that hurt everyone and cracked pillars that break.</p>
-
-      <div class="split">
-        <figure>
-          <img src="../assets/img/microarena-projetil.jpg" alt="The arena with pillars, cover blocks and an orange explosive barrel" width="1280" height="720" loading="lazy">
-          <figcaption>Pillars, cover blocks and an explosive barrel (orange) next to the fight.</figcaption>
-        </figure>
-        <div class="prose">
-          <ul>
-            <li><strong>Pillars</strong> block the Sniper's line of sight.</li>
-            <li><strong>Explosive barrels</strong> have 10 HP and explode in a 3.5 m radius for 40 damage. They hurt the player too, so they are a risk as well as a weapon.</li>
-            <li><strong>Cracked pillars</strong> have 40 HP. They are cover that wears down while you use it.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="prose">
-        <h3>Navigation</h3>
-        <p>The NavMesh is baked before the breakable objects are placed, and those objects cut holes in it at runtime (NavMesh carving). When a pillar breaks, the floor under it is already walkable and enemies can path through it straight away.</p>
-        <p>Enemy knockback uses <code>NavMeshAgent.Move</code> instead of moving the transform. It respects the NavMesh, so a big hit can never push an enemy into a wall.</p>
-      </div>
-    </section>
-
-    <section class="container section" id="game-feel">
-      <h2>7. Game feel</h2>
-      <p class="in-short">Every hit freezes the game for a few hundredths of a second, shakes the camera and flashes the target white. How strong each effect is depends on how important the hit is.</p>
-
-      <div class="split">
-        <figure>
-          <video autoplay muted loop playsinline controls width="1280" height="720">
-            <source src="../assets/video/microarena-parry.mp4" type="video/mp4">
-          </video>
-          <figcaption>Hit flash, hitstop and a parry with slow motion.</figcaption>
-        </figure>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th scope="col">Event</th>
-                <th scope="col">Hitstop</th>
-                <th scope="col">Shake</th>
-                <th scope="col">Extra</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Normal hit</td>
-                <td>0.04 s</td>
-                <td>small</td>
-                <td>flash, sparks</td>
-              </tr>
-              <tr>
-                <td>Finisher</td>
-                <td>0.06 s</td>
-                <td>medium</td>
-                <td>more knockback</td>
-              </tr>
-              <tr>
-                <td>Player hurt</td>
-                <td>0.05 s</td>
-                <td>strong</td>
-                <td>knockback, 0.8 s invulnerable</td>
-              </tr>
-              <tr>
-                <td>Parry</td>
-                <td>0.1 s</td>
-                <td>strong</td>
-                <td>slow motion, sparks</td>
-              </tr>
-              <tr>
-                <td>End of the run</td>
-                <td>none</td>
-                <td>none</td>
-                <td>1 s of slow motion</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="prose">
-        <h3>One owner for time</h3>
-        <p>Hitstop, slow motion and the pause menu all want to change <code>Time.timeScale</code>. If each system sets it directly, they fight: a hitstop that ends during a pause would unpause the game. So only one script is allowed to touch it, and it applies a clear priority every frame: pause, then hitstop, then slow motion, then normal speed.</p>
-<pre class="code"><code>// pause &gt; hitstop &gt; slow motion &gt; normal
-private void ApplyTimeScale()
-{
-    float now = Time.unscaledTime;
-    if (paused) Time.timeScale = 0f;
-    else if (now &lt; hitStopEndsAt) Time.timeScale = hitStopTimeScale;
-    else if (now &lt; slowMotionEndsAt) Time.timeScale = slowMotionScale;
-    else Time.timeScale = 1f;
-}</code></pre>
-
-        <h3>Smaller details</h3>
-        <ul>
-          <li>The white hit flash swaps the materials for 0.08 s using real time, so it is still visible during the freeze frame.</li>
-          <li>The screen shake uses Cinemachine Impulse and pushes in the direction of the hit.</li>
-          <li>The HUD animates with unscaled time, so it doesn't freeze with the game.</li>
+          <li>A <code>CharacterController</code> instead of a <code>Rigidbody</code>, for exact control with no physics sliding. Movement is relative to the camera.</li>
+          <li>The direction changes instantly and only the speed accelerates, which feels more responsive than realistic inertia.</li>
+          <li>The dash covers 4.5 m in 0.2 s, with 0.2 s of invulnerability and a 0.5 s cooldown. It starts at twice its average speed and slows to zero, so it has a strong burst and still covers exactly 4.5 m.</li>
+          <li>Invulnerability is stored as an "until when" time, not a true/false value, so the dash and the invulnerability after a hit can overlap without one switching the other off.</li>
+          <li>With a mouse, attacks aim at the cursor; with a gamepad, at the right stick or the movement direction. The last device used decides.</li>
         </ul>
       </div>
     </section>
 
-    <section class="container section" id="animation">
-      <h2>8. Animation timing</h2>
-      <p class="in-short">The characters and animations come from Mixamo. I wrote an editor tool that measures when each attack animation actually hits and speeds it up or slows it down so the impact lands inside the hitbox window.</p>
-
-      <div class="split">
-        <div class="prose">
-          <h3>The problem</h3>
-          <p>The combo timings are set in code, but every Mixamo attack clip has its impact at a different moment. With the clips at normal speed, the sword visibly hit after the damage was already dealt.</p>
-
-          <h3>The solution</h3>
-          <p>The tool plays each candidate clip in the editor and finds the frame where the sword hand moves fastest, which is the impact. It then picks the clips that fit best and sets their start point and speed so that frame lands in the middle of the hitbox window. I used the same idea for the parry: its animation starts at the moment the shield hand rises fastest, so the shield is up when the window opens.</p>
-        </div>
-        <figure>
-          <video autoplay muted loop playsinline controls width="1280" height="720">
-            <source src="../assets/video/microarena-ending.mp4" type="video/mp4">
-          </video>
-          <figcaption>The last Sniper of the run goes down to the combo.</figcaption>
-        </figure>
-      </div>
-
+    <section class="container section" id="also-built">
+      <h2>Also built</h2>
       <div class="prose">
-        <h3>Other decisions</h3>
         <ul>
-          <li>The models are set up as Humanoid, so the sword and shield animations work on the player and the Sniper, and the creature animations work on the Rusher.</li>
-          <li>The Animator uses an integer (<code>AttackIndex</code>) instead of triggers for the combo. Triggers can stay set and fire a "ghost" attack later. An integer always matches the current state.</li>
-          <li>The code moves the character and the animation only follows that movement. Walk and run speeds are matched to the real speed so the feet don't slide.</li>
+          <li><strong>Three-hit combo:</strong> each strike has its own damage, hit window and step forward, tuned in the Inspector instead of Animation Events. A light aim assist turns the swing towards an enemy within 3.5 m and 40 degrees.</li>
+          <li><strong>Arena:</strong> pillars that block the Sniper's line of sight, explosive barrels (3.5 m, 40 damage, they hurt you too) and cracked pillars that break. The NavMesh is baked before the breakables, which cut holes in it at runtime.</li>
+          <li><strong>Animation timing:</strong> Mixamo characters and animations. An editor tool measures when each attack animation actually hits and adjusts its start and speed so the impact lands inside the hitbox window.</li>
+          <li><strong>Audio:</strong> CC0 recordings cut to the action, normalised to the same level and layered in pairs (punch and blade, boom and fire), with random variants.</li>
+          <li><strong>UI:</strong> a small HUD, enemy health bars that only show after damage, a controls panel that hides after the first parry, and pause and end screens with a quick retry.</li>
+          <li><strong>Editor tools:</strong> a scene builder, a sandbox test room and a one-click Windows build.</li>
+          <li><strong>Tuning from playtests:</strong> longer warnings, slower projectiles and more player health after it was too hard; a shorter, more reactive parry; slower combo timings to match the animations.</li>
         </ul>
       </div>
     </section>
 
-    <section class="container section" id="audio">
-      <h2>9. Audio</h2>
-      <p class="in-short">All sounds are free CC0 recordings that I chose, cut, normalised and layered so each one matches what happens on screen.</p>
-
-      <div class="prose">
-        <p>My first placeholder sounds didn't match the action at all, so I replaced them with real recordings from OpenGameArt and Kenney and edited each one:</p>
-        <ul>
-          <li>Removed the silence at the start, so the sound plays on the same frame as the action.</li>
-          <li>Shortened long tails with a fade.</li>
-          <li>Normalised every sound to the same peak level (-2 dBFS), in 48 kHz mono.</li>
-        </ul>
-        <p>Impacts play two layers at once, for example a punch with a blade, a punch with armour, or a boom with fire for the explosions. One sound alone sounded thin.</p>
-        <p>Each event has several variants. One is picked at random and its pitch changes by up to 5%, so repeated hits never sound exactly the same. Sounds that happen when something is destroyed, like deaths and explosions, play on a separate object so they aren't cut off when the object disappears.</p>
-      </div>
-    </section>
-
-    <section class="container section" id="ui">
-      <h2>10. UI</h2>
-      <p class="in-short">A small HUD that only shows what you need in a fight, enemy health bars that only appear when they matter, and quick pause and end screens.</p>
-
-      <div class="media-grid">
-        <figure>
-          <img src="../assets/img/microarena-aviso.jpg" alt="The HUD during wave 3 with three Rushers around the player" width="1280" height="720" loading="lazy">
-          <figcaption>HUD: health, dash and parry cooldowns, wave and enemies left.</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/img/microarena-vitoria.jpg" alt="Victory screen with the time it took to clear the arena" width="1280" height="720" loading="lazy">
-          <figcaption>End screen with the clear time and a quick retry.</figcaption>
-        </figure>
-      </div>
-
-      <div class="prose">
-        <ul>
-          <li><strong>Health bar</strong> with a lighter bar behind it that drops a moment later, so you see how much you just lost. It turns red below 30%.</li>
-          <li><strong>Dash and parry bars</strong> are dimmed while recharging and solid when ready. You can read them at a glance without numbers.</li>
-          <li><strong>Enemy health bars</strong> only appear after an enemy takes damage and fade out after 2 s, so the screen stays clean.</li>
-          <li><strong>Controls panel</strong> at the start of the run. It hides after your first successful parry or when wave 2 starts, because by then you know the game.</li>
-          <li><strong>Pause menu</strong> with Continue, Restart, master volume (saved between sessions) and Quit. It works with a gamepad.</li>
-          <li><strong>End screen</strong> with your time or the wave you reached and a quick retry (R or Select). It appears after a short delay so the final slow motion can play.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="container section" id="tools">
-      <h2>11. Editor tools</h2>
-      <p class="in-short">Small Unity editor tools so that building the scenes, setting up animations and making a build each take one click.</p>
-
-      <div class="prose">
-        <ul>
-          <li><strong>Scene builder.</strong> A menu item that builds the Arena, a Sandbox test room and all the prefabs with every reference already connected. After a change, rebuilding takes one click and nothing has to be wired by hand, so there are no missing references. Prefabs are only created if they don't exist yet, so changes I make in the Inspector are kept.</li>
-          <li><strong>Sandbox.</strong> A test room with training dummies and one enemy of each type, to test one mechanic at a time.</li>
-          <li><strong>Animation setup.</strong> The tool from <a href="#animation">section 8</a>: Humanoid import, clip selection and timing, and the Animator Controllers.</li>
-          <li><strong>Build tool.</strong> Makes the Windows build with only the Arena scene and fails with an error if something goes wrong.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="container section" id="tuning">
-      <h2>12. Playtesting and tuning</h2>
-      <p class="in-short">Most of the numbers on this page changed after playing the game. These are the main problems I found and what I changed.</p>
-
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th scope="col">Problem</th>
-              <th scope="col">What I changed</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Too hard to avoid attacks, especially with several enemies.</td>
-              <td>Longer warnings, longer enemy cooldowns, slower projectiles and more player health (150).</td>
-            </tr>
-            <tr>
-              <td>The parry didn't feel reactive.</td>
-              <td>Shorter window, the parry can cancel an attack, the animation starts when the shield rises, and slow motion and sparks on success.</td>
-            </tr>
-            <tr>
-              <td>Attacks were too fast for the animations.</td>
-              <td>Slower combo timings and the animations matched again with the tool.</td>
-            </tr>
-            <tr>
-              <td>Hard to know when the Rusher would charge.</td>
-              <td>A bar on the ground that fills up and changes colour when the direction locks.</td>
-            </tr>
-            <tr>
-              <td>The sounds didn't match what was happening.</td>
-              <td>Real recordings, cut to the action and layered.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="container section" id="next">
-      <h2>What I would do next</h2>
-      <div class="prose">
-        <ul>
-          <li>Calculate the animation speeds while the game runs, from the combo timings. Right now the setup tool keeps a copy of those timings, so changing them in the Inspector puts the animation out of sync.</li>
-          <li>A proper roll animation for the dash. At the moment it is the run animation played faster.</li>
-          <li>Gamepad vibration on heavy hits.</li>
-        </ul>
-      </div>
+    <section class="container section" id="what-id-change">
+      <h2>What I'd change</h2>
+      <!-- TODO: escrever por mim -->
+      <!-- Notas técnicas que já existiam (usar se quiser, com as minhas palavras):
+           - calcular a velocidade das animações em runtime a partir dos tempos do combo
+           - uma animação de rolamento própria para o dash
+           - vibração do comando nos golpes fortes -->
+      <p class="placeholder">[What I'd change: to be written in my own words.]</p>
     </section>
 
     <section class="container section" id="credits">
@@ -652,7 +377,7 @@ private void ApplyTimeScale()
     </section>
 
     <nav class="container section project-nav" aria-label="Other projects">
-      <a class="btn btn-outline" href="portfolio.html">&larr; This portfolio</a>
+      <a class="btn btn-outline" href="leaning-tower.html">&larr; Leaning tower</a>
       <a class="btn btn-outline" href="lawbot.html">LawBot &rarr;</a>
     </nav>
   </main>

@@ -27,7 +27,7 @@
         </button>
         <ul class="nav-list" id="menu">
           <li><a href="../index.html">Home</a></li>
-          <li><a href="../index.html#projects" class="ativo">Projects</a></li>
+          <li><a href="../index.html#projects" class="active">Projects</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../skills.html">Skills</a></li>
           <li><a href="../contact.html">Contact</a></li>
@@ -63,7 +63,7 @@
           <p>LawBot is a side-scrolling shooter. You move, jump and shoot through ten waves of enemies that get faster and tougher, and after each wave a shop opens where you choose how to build your robot. There are three difficulty levels and an endless mode.</p>
           <p>We worked as a small studio, Gentle Blob Studios: Mariana as game designer and project manager, Joaquim as artist, and me as programmer. I wrote the game's code (32 C# scripts), built the first prototype and helped with the game design. We tested the prototype with 8 players from our target audience, and their feedback shaped the final version.</p>
 
-          <h3>Everything I worked on</h3>
+          <h3>My work on the game</h3>
           <ol class="contrib-list">
             <li><a href="#player">Player controller</a>: movement, double jump with a jump buffer, dash</li>
             <li><a href="#attacks">One button, two attacks</a>: quick shots and a charged laser</li>
@@ -75,7 +75,6 @@
             <li><a href="#menus">Menus and settings</a>: audio, video, key rebinding</li>
             <li><a href="#playtests">Playtesting</a>: what players said and what changed</li>
           </ol>
-          <p class="note">Short on time? Watch the trailer, then read the highlighted summary at the top of each section.</p>
         </div>
 
         <aside class="box" aria-label="Project details">
@@ -102,9 +101,15 @@
       </div>
     </section>
 
+    <section class="container section" id="design-goal">
+      <h2>Design goal</h2>
+      <!-- TODO: escrever por mim -->
+      <p class="placeholder">[Design goal: to be written in my own words, with the games I used as references.]</p>
+    </section>
+
     <section class="container section" id="player">
       <h2>1. Player controller</h2>
-      <p class="in-short">Side movement, a double jump, a dash on Shift, and a jump buffer so a jump pressed slightly before landing still happens.</p>
+      <p>Side movement, a double jump, a dash on Shift, and a jump buffer so a jump pressed slightly before landing still happens.</p>
 
       <div class="split">
         <figure>
@@ -149,7 +154,7 @@ if (grounded &amp;&amp; !wasGrounded)
 
     <section class="container section" id="attacks">
       <h2>2. One button, two attacks</h2>
-      <p class="in-short">Tap to shoot. Hold for 3 seconds and the robot changes colour, and releasing fires a laser that pierces through enemies. Both attacks are on the same button.</p>
+      <p>Tap to shoot. Hold for 3 seconds and the robot changes colour, and releasing fires a laser that pierces through enemies. Both attacks are on the same button.</p>
 
       <div class="split">
         <figure>
@@ -203,7 +208,7 @@ if (grounded &amp;&amp; !wasGrounded)
 
     <section class="container section" id="waves">
       <h2>3. Waves and spawning</h2>
-      <p class="in-short">Ten waves. Each one has more enemies, spawns them faster and allows more on screen at once. When a wave is cleared the shop opens, and the next wave only starts when you are done shopping.</p>
+      <p>Ten waves. Each one has more enemies, spawns them faster and allows more on screen at once. When a wave is cleared the shop opens, and the next wave only starts when you are done shopping.</p>
 
       <div class="split">
         <div>
@@ -249,7 +254,7 @@ if (grounded &amp;&amp; !wasGrounded)
 
       <div class="prose">
         <p>The limit on enemies alive at once matters as much as the total. Without it, a wave of 25 would arrive all together. With it, the pressure builds up slowly and stays readable.</p>
-        <p>Enemies spawn just outside the camera on a random side, at ground level. The height is fixed on purpose: if it followed the camera, enemies would appear in the air every time the player jumped.</p>
+        <p>Enemies spawn just outside the camera on a random side, at ground level. The height is fixed, because if it followed the camera, enemies would appear in the air every time the player jumped.</p>
 <pre class="code"><code>private void StartNextWave()
 {
     currentWave++;
@@ -273,7 +278,7 @@ if (grounded &amp;&amp; !wasGrounded)
 
     <section class="container section" id="enemies">
       <h2>4. Enemies</h2>
-      <p class="in-short">A melee enemy that chases and attacks, a thrower that pops up and throws bottles, and a stomp attack for jumping on enemies. Every wave makes enemies stronger, and some become elites.</p>
+      <p>A melee enemy that chases and attacks, a thrower that pops up and throws bottles, and a stomp attack for jumping on enemies. Every wave makes enemies stronger, and some become elites.</p>
 
       <div class="split">
         <figure>
@@ -320,7 +325,7 @@ public void DealDamage()
 
     <section class="container section" id="shop">
       <h2>5. Shop and upgrades</h2>
-      <p class="in-short">After each wave a shop building unlocks. Inside, 3 random cards come from a pool of 16 upgrades in three tiers, and each level of an upgrade costs 40% more than the last.</p>
+      <p>After each wave a shop building unlocks. Inside, 3 random cards come from a pool of 16 upgrades in three tiers, and each level of an upgrade costs 40% more than the last.</p>
 
       <div class="media-grid">
         <figure>
@@ -401,7 +406,7 @@ private int GetScaledCost(UpgradeData offer)
 
     <section class="container section" id="difficulty">
       <h2>6. Difficulty and modes</h2>
-      <p class="in-short">Three difficulty levels change the enemies and also the rewards. Harder means more score but less money, so the shop is tighter. Endless mode removes the wave and level limits.</p>
+      <p>Three difficulty levels change the enemies and also the rewards. Harder means more score but less money, so the shop is tighter. Endless mode removes the wave and level limits.</p>
 
       <div class="table-wrap">
         <table class="data-table">
@@ -449,14 +454,14 @@ private int GetScaledCost(UpgradeData offer)
       </div>
 
       <div class="prose">
-        <p>Score and currency go in opposite directions on purpose. Easy gives more money and less score. Hard gives less money, so upgrades are harder to get, and rewards the risk with a lot more score.</p>
+        <p>Score and currency go in opposite directions. Easy gives more money and less score. Hard gives less money, so upgrades are harder to get, and rewards the risk with a lot more score.</p>
         <p>The chosen difficulty and mode are kept in two small static classes. They survive the change from the menu scene to the game scene without a save file or an object that is never destroyed.</p>
       </div>
     </section>
 
     <section class="container section" id="feel">
       <h2>7. Feedback and game feel</h2>
-      <p class="in-short">Every hit has screen shake, knockback and a flash. When health is low, a heartbeat gets louder and faster and the screen glitches, as if the robot is breaking down.</p>
+      <p>Every hit has screen shake, knockback and a flash. When health is low, a heartbeat gets louder and faster and the screen glitches, as if the robot is breaking down.</p>
       <div class="prose">
         <ul>
           <li>Screen shake through Cinemachine Impulse, with an option to turn it off in the settings.</li>
@@ -472,12 +477,12 @@ private int GetScaledCost(UpgradeData offer)
 
     <section class="container section" id="menus">
       <h2>8. Menus and settings</h2>
-      <p class="in-short">A main menu with difficulty and mode selection, a pause menu, and settings for audio, video and controls, all saved between sessions.</p>
+      <p>A main menu with difficulty and mode selection, a pause menu, and settings for audio, video and controls, all saved between sessions.</p>
       <div class="prose">
         <ul>
           <li>Main menu: Play, choose a difficulty, choose a mode, then the game loads. Also options, credits and quit.</li>
           <li>Settings: Master, Music and SFX volumes through an Audio Mixer, fullscreen, VSync, resolution, quality and screen shake.</li>
-          <li>Key rebinding with the Input System: each action can be assigned to a different key, saved in PlayerPrefs.</li>
+          <li>Key rebinding with the Input System, saved in PlayerPrefs. The main actions can be remapped; the dash (Shift) and the shop (E) are still fixed keys.</li>
           <li>Buttons shrink when pressed and bounce back when released.</li>
         </ul>
       </div>
@@ -485,7 +490,7 @@ private int GetScaledCost(UpgradeData offer)
 
     <section class="container section" id="playtests">
       <h2>9. Playtesting</h2>
-      <p class="in-short">We tested the prototype with 8 players from our target audience. Most rated it 4 or 5 out of 5 for fun, and their comments pointed to specific problems that the final version fixes.</p>
+      <p>We tested the prototype with 8 players from our target audience. Most rated it 4 or 5 out of 5 for fun, and their comments pointed to specific problems that the final version fixes.</p>
 
       <div class="table-wrap">
         <table class="data-table">
@@ -510,7 +515,7 @@ private int GetScaledCost(UpgradeData offer)
             </tr>
             <tr>
               <td>"Put jump and shoot on different keys."</td>
-              <td>Every action can be rebound in the settings.</td>
+              <td>The main actions can be remapped in the settings. The dash (Shift) and the shop (E) are still fixed keys.</td>
             </tr>
             <tr>
               <td>"The laser takes too long to charge."</td>
@@ -525,9 +530,15 @@ private int GetScaledCost(UpgradeData offer)
       </div>
     </section>
 
+    <section class="container section" id="what-id-change">
+      <h2>What I'd change</h2>
+      <!-- TODO: escrever por mim -->
+      <p class="placeholder">[What I'd change: to be written in my own words.]</p>
+    </section>
+
     <nav class="container section project-nav" aria-label="Other projects">
       <a class="btn btn-outline" href="micro-arena.html">&larr; Micro Arena</a>
-      <a class="btn btn-outline" href="game-engines.html">Game Engines project &rarr;</a>
+      <a class="btn btn-outline" href="game-engines.html">Rope Swing Mechanic &rarr;</a>
     </nav>
   </main>
 

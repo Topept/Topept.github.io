@@ -27,7 +27,7 @@
         </button>
         <ul class="nav-list" id="menu">
           <li><a href="../index.html">Home</a></li>
-          <li><a href="../index.html#projects" class="ativo">Projects</a></li>
+          <li><a href="../index.html#projects" class="active">Projects</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../skills.html">Skills</a></li>
           <li><a href="../contact.html">Contact</a></li>
@@ -62,10 +62,10 @@
           <h2 id="overview">Overview</h2>
           <p>The first version showed the projects in pop-up windows. After feedback from a game designer, I moved every project to the home page and gave each one its own page, written so it works for someone with one minute, five minutes or fifteen.</p>
 
-          <h3>Everything I worked on</h3>
+          <h3>What it includes</h3>
           <ol class="contrib-list">
             <li><a href="#layout">Layout</a>: Flexbox, Grid and a mobile version</li>
-            <li><a href="#javascript">JavaScript</a>: menu, project filter and small extras</li>
+            <li><a href="#javascript">JavaScript</a>: menu, clips and small extras</li>
             <li><a href="#project-pages">Project pages</a>: one structure for every project</li>
           </ol>
         </div>
@@ -87,7 +87,7 @@
 
     <section class="container section" id="layout">
       <h2>1. Layout</h2>
-      <p class="in-short">The layout uses Flexbox and CSS Grid and adapts to phones with media queries. Colours and fonts live in CSS variables.</p>
+      <p>The layout uses Flexbox and CSS Grid and adapts to phones with media queries. Colours and fonts live in CSS variables.</p>
       <div class="prose">
         <ul>
           <li>The project grid fills as many columns as fit the screen, so it works on any width without extra rules.</li>
@@ -117,44 +117,32 @@
 
     <section class="container section" id="javascript">
       <h2>2. JavaScript</h2>
-      <p class="in-short">Plain JavaScript for the mobile menu, the project filter and a button that copies my email.</p>
+      <p>Plain JavaScript for the mobile menu, the autoplaying clips and a button that copies my email.</p>
       <div class="prose">
         <ul>
           <li>The mobile menu updates <code>aria-expanded</code>, so screen readers know if it is open.</li>
-          <li>The filter buttons use <code>aria-pressed</code> and hide the projects that don't match.</li>
           <li>The short gameplay clips play on their own, except for visitors who asked their system for reduced motion.</li>
         </ul>
-<pre class="code"><code>filterButtons.forEach(function (button) {
-  button.addEventListener('click', function () {
-    const category = button.dataset.filter;
-
-    // .ativo is for the CSS, aria-pressed is for screen readers
-    filterButtons.forEach(function (btn) {
-      btn.classList.toggle('ativo', btn === button);
-      btn.setAttribute('aria-pressed', btn === button);
-    });
-
-    projectCards.forEach(function (card) {
-      const show = category === 'all' || card.dataset.category === category;
-      card.classList.toggle('escondido', !show);
-    });
-  });
+<pre class="code"><code>menuBtn.addEventListener('click', function () {
+  // toggle() returns true when the class was added
+  const isOpen = menu.classList.toggle('open');
+  menuBtn.classList.toggle('active', isOpen);
+  menuBtn.setAttribute('aria-expanded', isOpen);
 });
 
-// The short clips play on their own, except for people who asked for less motion
+// Short clips play on their own, except for people who asked their system for less motion
 if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.querySelectorAll('video[autoplay]').forEach(function (video) {
     video.pause();
     video.removeAttribute('autoplay');
   });
 }</code></pre>
-        <p>The project categories are plain <code>data-category</code> attributes in the HTML, so adding a project never means touching the JavaScript.</p>
       </div>
     </section>
 
     <section class="container section" id="project-pages">
       <h2>3. Project pages</h2>
-      <p class="in-short">Every project page follows the same order: the result first, then a short summary, then a section for each thing I worked on.</p>
+      <p>Every project page follows the same order: the result first, then a short summary, then a section for each thing I worked on.</p>
       <div class="prose">
         <ul>
           <li>A video or image of the final result at the top.</li>

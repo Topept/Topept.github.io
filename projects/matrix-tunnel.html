@@ -27,7 +27,7 @@
         </button>
         <ul class="nav-list" id="menu">
           <li><a href="../index.html">Home</a></li>
-          <li><a href="../index.html#projects" class="ativo">Projects</a></li>
+          <li><a href="../index.html#projects" class="active">Projects</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../skills.html">Skills</a></li>
           <li><a href="../contact.html">Contact</a></li>
@@ -63,7 +63,7 @@
           <p>My reference was the shot in the film where a car stops in a tunnel and a wall of water falls at the far end. The goal was to get close to that mood: a dark, wet tunnel, a heavy curtain of water, red tail lights reflected on the ground and the green tint the film is known for.</p>
           <p>All the assets are organised in one folder with consistent prefixes (T_ textures, M_ materials, MI_ material instances, SM_ meshes, NS_ Niagara systems, NE_ emitters), so anyone opening the project can find things.</p>
 
-          <h3>Everything I worked on</h3>
+          <h3>What is in the scene</h3>
           <ol class="contrib-list">
             <li><a href="#waterfall">Waterfall and splash</a>: two Niagara systems, five emitters</li>
             <li><a href="#ground">Wet asphalt and puddles</a>: blending dry and wet materials</li>
@@ -92,7 +92,7 @@
 
     <section class="container section" id="waterfall">
       <h2>1. Waterfall and splash</h2>
-      <p class="in-short">The waterfall is three layers of particles plus planes with a falling water material behind them. Where it hits the ground, a second system makes splashes and low mist.</p>
+      <p>The waterfall is three layers of particles plus planes with a falling water material behind them. Where it hits the ground, a second system makes splashes and low mist.</p>
 
       <figure>
         <img src="../assets/img/vfx-cascata.jpg" alt="Close-up of the waterfall with drops and mist" width="1400" height="586" loading="lazy">
@@ -172,7 +172,7 @@
           <li>The spawn shape is a long, thin box along the top of the tunnel, so the drops start as one wide curtain instead of from a point.</li>
           <li>The drops already start falling fast, and a small random sideways velocity keeps them from looking like perfect vertical lines.</li>
           <li>Gravity plus drag means they speed up, but not forever, which looks more like falling water.</li>
-          <li>Velocity aligned sprites stretch along the direction of movement. That's what turns each particle into a streak of water instead of a dot.</li>
+          <li>Velocity aligned sprites stretch along the direction of movement. Each particle turns into a streak of water instead of a dot.</li>
         </ul>
 
         <h3>The water curtain material (M_WaterCurtain)</h3>
@@ -208,7 +208,7 @@
 
     <section class="container section" id="ground">
       <h2>2. Wet asphalt and puddles</h2>
-      <p class="in-short">One ground material mixes dry and wet asphalt. Puddles collect in the low parts of the surface, along the kerb and in the tyre tracks, and inside them the water is dark, mirror-like and moves with the wind.</p>
+      <p>One ground material mixes dry and wet asphalt. Puddles collect in the low parts of the surface, along the kerb and in the tyre tracks, and inside them the water is dark, mirror-like and moves with the wind.</p>
 
       <div class="media-grid">
         <figure>
@@ -229,7 +229,7 @@
         </ul>
 
         <h3>Inside the material</h3>
-        <p>M_WetGround has 229 nodes, so I exposed everything as parameters, organised in groups. That way I could tune the look in the level without opening the graph.</p>
+        <p>M_WetGround has 229 nodes, so I exposed everything as parameters, organised in groups, so I could tune the look in the level without opening the graph.</p>
       </div>
 
       <div class="split">
@@ -283,7 +283,7 @@
 
     <section class="container section" id="reflections">
       <h2>3. Reflections</h2>
-      <p class="in-short">Screen Space Reflections make the wet floor and the puddles reflect the waterfall, the street lights and the car's red tail lights.</p>
+      <p>Screen Space Reflections make the wet floor and the puddles reflect the waterfall, the street lights and the car's red tail lights.</p>
 
       <figure>
         <img src="../assets/img/vfx-puddles.jpg" alt="Close-up of puddles reflecting the car's red tail lights" width="1400" height="586" loading="lazy">
@@ -293,7 +293,7 @@
 
     <section class="container section" id="lighting">
       <h2>4. Light, fog and camera</h2>
-      <p class="in-short">Glowing planes behind the waterfall fake the street lamps and a traffic light. Blue-green fog and a LUT give the Matrix colour, and a 35 mm cine camera frames the shot like the film.</p>
+      <p>Glowing planes behind the waterfall fake the street lamps and a traffic light. Blue-green fog and a LUT give the Matrix colour, and a 35 mm cine camera frames the shot like the film.</p>
 
       <div class="split">
         <figure>
@@ -312,7 +312,7 @@
 
     <section class="container section" id="process">
       <h2>5. Process</h2>
-      <p class="in-short">I built the scene in layers: first the space and the lights, then the water curtain, then the Niagara particles, and then the final polish.</p>
+      <p>I built the scene in layers: first the space and the lights, then the water curtain, then the Niagara particles, and then the final polish.</p>
 
       <div class="media-grid">
         <figure>
@@ -346,7 +346,7 @@
     </section>
 
     <nav class="container section project-nav" aria-label="Other projects">
-      <a class="btn btn-outline" href="game-engines.html">&larr; Game Engines project</a>
+      <a class="btn btn-outline" href="game-engines.html">&larr; Rope Swing Mechanic</a>
       <a class="btn btn-outline" href="leaning-tower.html">Leaning tower &rarr;</a>
     </nav>
   </main>

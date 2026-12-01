@@ -13,14 +13,14 @@
 }
 
 :root {
-  --fundo: #0f1211;
-  --caixa: #171c1a;
-  --linha: #262d2a;
-  --texto: #e8ecea;
-  --cinzento: #9aa4a0;
-  --destaque: #6cb4ff;
-  --fonte-texto: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
-  --fonte-titulos: "DM Sans", "Segoe UI", Arial, sans-serif;
+  --bg: #0f1211;
+  --surface: #171c1a;
+  --line: #262d2a;
+  --text: #e8ecea;
+  --muted: #9aa4a0;
+  --accent: #6cb4ff;
+  --font-body: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --font-heading: "DM Sans", "Segoe UI", Arial, sans-serif;
 }
 
 *,
@@ -29,15 +29,15 @@
   box-sizing: border-box;
 }
 
-/* Coluna flexível para o rodapé ficar no fundo mesmo em páginas curtas */
+/* Flex column so the footer stays at the bottom even on short pages */
 body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   margin: 0;
-  background-color: var(--fundo);
-  color: var(--texto);
-  font-family: var(--fonte-texto);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.6;
   overflow-wrap: break-word;
@@ -47,7 +47,7 @@ h1,
 h2,
 h3 {
   margin: 0 0 0.5em;
-  font-family: var(--fonte-titulos);
+  font-family: var(--font-heading);
   font-weight: 700;
   line-height: 1.2;
 }
@@ -76,15 +76,15 @@ video {
 }
 
 a {
-  color: var(--destaque);
+  color: var(--accent);
 }
 
 a:hover {
-  color: var(--texto);
+  color: var(--text);
 }
 
 :focus-visible {
-  outline: 2px solid var(--destaque);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -92,7 +92,7 @@ main {
   flex-grow: 1;
 }
 
-/* Ao saltar para uma secção, o título não fica tapado pelo cabeçalho fixo */
+/* When jumping to a section, the title is not hidden under the sticky header */
 [id] {
   scroll-margin-top: 84px;
 }
@@ -109,8 +109,8 @@ main {
   left: 20px;
   z-index: 200;
   padding: 8px 16px;
-  background-color: var(--destaque);
-  color: var(--fundo);
+  background-color: var(--accent);
+  color: var(--bg);
   font-weight: 600;
 }
 
@@ -118,13 +118,13 @@ main {
   top: 12px;
 }
 
-/* Cabeçalho */
+/* Header */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: var(--fundo);
-  border-bottom: 1px solid var(--linha);
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--line);
 }
 
 .header-inner {
@@ -135,8 +135,8 @@ main {
 }
 
 .logo {
-  color: var(--texto);
-  font-family: var(--fonte-titulos);
+  color: var(--text);
+  font-family: var(--font-heading);
   font-size: 1.4rem;
   font-weight: 700;
   text-decoration: none;
@@ -154,25 +154,25 @@ main {
   display: block;
   padding: 6px 0;
   border-bottom: 2px solid transparent;
-  color: var(--cinzento);
+  color: var(--muted);
   text-decoration: none;
   transition: color 0.2s, border-color 0.2s;
 }
 
 .nav-list a:hover,
-.nav-list a.ativo {
-  color: var(--texto);
+.nav-list a.active {
+  color: var(--text);
 }
 
-.nav-list a.ativo {
-  border-bottom-color: var(--destaque);
+.nav-list a.active {
+  border-bottom-color: var(--accent);
 }
 
 .menu-btn {
   display: none;
   padding: 10px 9px;
   background: none;
-  border: 1px solid var(--linha);
+  border: 1px solid var(--line);
   border-radius: 6px;
   cursor: pointer;
 }
@@ -182,20 +182,20 @@ main {
   width: 22px;
   height: 2px;
   margin: 4px 0;
-  background-color: var(--texto);
+  background-color: var(--text);
   transition: transform 0.3s, opacity 0.3s;
 }
 
-/* Com o menu aberto as três barras fazem um X */
-.menu-btn.ativo span:nth-child(1) {
+/* With the menu open the three bars turn into an X */
+.menu-btn.active span:nth-child(1) {
   transform: translateY(6px) rotate(45deg);
 }
 
-.menu-btn.ativo span:nth-child(2) {
+.menu-btn.active span:nth-child(2) {
   opacity: 0;
 }
 
-.menu-btn.ativo span:nth-child(3) {
+.menu-btn.active span:nth-child(3) {
   transform: translateY(-6px) rotate(-45deg);
 }
 
@@ -205,7 +205,7 @@ main {
 }
 
 .section + .section {
-  border-top: 1px solid var(--linha);
+  border-top: 1px solid var(--line);
 }
 
 .page-intro {
@@ -215,7 +215,7 @@ main {
 
 .page-intro p {
   max-width: 60ch;
-  color: var(--cinzento);
+  color: var(--muted);
   font-size: 1.125rem;
 }
 
@@ -232,14 +232,14 @@ main {
   margin: 0;
 }
 
-.cinzento {
-  color: var(--cinzento);
+.muted {
+  color: var(--muted);
 }
 
 .box {
   padding: 28px;
-  background-color: var(--caixa);
-  border: 1px solid var(--linha);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 10px;
 }
 
@@ -253,10 +253,10 @@ main {
 .btn {
   display: inline-block;
   padding: 10px 22px;
-  border: 1px solid var(--destaque);
+  border: 1px solid var(--accent);
   border-radius: 6px;
-  background-color: var(--destaque);
-  color: var(--fundo);
+  background-color: var(--accent);
+  color: var(--bg);
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -265,17 +265,17 @@ main {
 
 .btn:hover {
   background-color: transparent;
-  color: var(--destaque);
+  color: var(--accent);
 }
 
 .btn-outline {
-  border-color: var(--linha);
+  border-color: var(--line);
   background-color: transparent;
-  color: var(--texto);
+  color: var(--text);
 }
 
 .btn-outline:hover {
-  border-color: var(--destaque);
+  border-color: var(--accent);
 }
 
 .tags {
@@ -289,9 +289,9 @@ main {
 
 .tags li {
   padding: 2px 10px;
-  border: 1px solid var(--linha);
+  border: 1px solid var(--line);
   border-radius: 20px;
-  color: var(--cinzento);
+  color: var(--muted);
   font-size: 0.85rem;
 }
 
@@ -299,41 +299,51 @@ main {
   align-self: flex-start;
   margin-bottom: 10px;
   padding: 2px 10px;
-  border: 1px solid var(--destaque);
+  border: 1px solid var(--accent);
   border-radius: 20px;
-  color: var(--destaque);
+  color: var(--accent);
   font-size: 0.8rem;
   font-weight: 600;
 }
 
-/* Página inicial */
+/* Home page: gameplay first, then who I am */
 .hero {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
   align-items: center;
-  gap: 48px;
-  padding-top: 72px;
-  padding-bottom: 64px;
-}
-
-.hero-photo {
-  flex-shrink: 0;
-  width: 180px;
-  height: 180px;
-  border: 3px solid var(--linha);
-  border-radius: 50%;
-  object-fit: cover;
+  gap: 40px;
+  padding-top: 40px;
+  padding-bottom: 48px;
 }
 
 .hero h1 {
-  font-size: 3.5rem;
+  margin-bottom: 0.3em;
+  font-size: 3rem;
 }
 
-.subtitulo {
-  max-width: 56ch;
-  font-size: 1.2rem;
+.role {
+  margin: 0 0 16px;
+  color: var(--accent);
+  font-size: 1.1rem;
+  font-weight: 600;
 }
 
-.caixa-contacto {
+.subtitle {
+  max-width: 48ch;
+  color: var(--muted);
+}
+
+.hero-clip {
+  margin: 0;
+}
+
+.hero-clip video {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.contact-box {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -341,65 +351,34 @@ main {
   gap: 24px;
 }
 
-.caixa-contacto p {
+.contact-box p {
   margin: 0;
-  color: var(--cinzento);
+  color: var(--muted);
 }
 
-/* Projetos */
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 32px;
-}
-
-.filter-btn {
-  padding: 8px 18px;
-  border: 1px solid var(--linha);
-  border-radius: 20px;
-  background-color: transparent;
-  color: var(--texto);
-  cursor: pointer;
-  transition: border-color 0.2s, background-color 0.2s;
-}
-
-.filter-btn:hover {
-  border-color: var(--destaque);
-}
-
-.filter-btn.ativo {
-  border-color: var(--destaque);
-  background-color: var(--destaque);
-  color: var(--fundo);
-}
-
+/* Projects */
 .project-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 24px;
 }
 
-/* O cartão inteiro é um link para a página do projeto */
+/* The whole card is a link to the project page */
 .project-card {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background-color: var(--caixa);
-  border: 1px solid var(--linha);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 10px;
-  color: var(--texto);
+  color: var(--text);
   text-decoration: none;
   transition: border-color 0.2s;
 }
 
 .project-card:hover {
-  border-color: var(--destaque);
-  color: var(--texto);
-}
-
-.project-card.escondido {
-  display: none;
+  border-color: var(--accent);
+  color: var(--text);
 }
 
 .project-card h3 {
@@ -414,12 +393,12 @@ main {
 }
 
 .card-body p {
-  color: var(--cinzento);
+  color: var(--muted);
 }
 
 .card-more {
   margin-top: auto;
-  color: var(--destaque);
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -427,12 +406,63 @@ main {
   text-decoration: underline;
 }
 
+/* Smaller cards for work outside gameplay */
+.other-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.other-card {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.other-card:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.other-card img {
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.other-card h3 {
+  margin-bottom: 4px;
+  font-size: 1.05rem;
+}
+
+.other-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 .note {
-  color: var(--cinzento);
+  color: var(--muted);
   font-size: 0.9rem;
 }
 
-/* Página de cada projeto */
+/* Sections still waiting for my own text */
+.placeholder {
+  padding: 16px 18px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Project pages */
 .project-header {
   padding-top: 48px;
 }
@@ -440,17 +470,17 @@ main {
 .back-link {
   display: inline-block;
   margin-bottom: 20px;
-  color: var(--cinzento);
+  color: var(--muted);
   text-decoration: none;
 }
 
 .back-link:hover {
-  color: var(--texto);
+  color: var(--text);
 }
 
 .lead {
   max-width: 62ch;
-  color: var(--cinzento);
+  color: var(--muted);
   font-size: 1.2rem;
 }
 
@@ -465,7 +495,7 @@ main {
   border-radius: 10px;
 }
 
-/* Vídeo do YouTube: o iframe não tem altura própria */
+/* YouTube embeds: the iframe has no height of its own */
 iframe.project-video {
   height: auto;
   aspect-ratio: 16 / 9;
@@ -484,7 +514,7 @@ iframe.project-video {
 }
 
 .facts dt {
-  color: var(--cinzento);
+  color: var(--muted);
   font-size: 0.85rem;
 }
 
@@ -504,20 +534,20 @@ iframe.project-video {
 
 .contrib-list li {
   margin-bottom: 6px;
-  color: var(--cinzento);
+  color: var(--muted);
 }
 
 .contrib-list a {
   font-weight: 600;
 }
 
-/* Resumo de cada secção, para quem só tem 5 minutos */
+/* Short summary at the top of a section */
 .in-short {
   max-width: 70ch;
   margin-bottom: 24px;
   padding: 14px 18px;
-  background-color: var(--caixa);
-  border-left: 3px solid var(--destaque);
+  background-color: var(--surface);
+  border-left: 3px solid var(--accent);
   border-radius: 0 6px 6px 0;
 }
 
@@ -549,7 +579,7 @@ figure video {
 
 figcaption {
   margin-top: 8px;
-  color: var(--cinzento);
+  color: var(--muted);
   font-size: 0.9rem;
 }
 
@@ -563,7 +593,7 @@ figcaption {
   margin: 0;
 }
 
-/* Texto de um lado, imagem ou vídeo do outro */
+/* Text on one side, image or video on the other */
 .split {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -575,7 +605,7 @@ figcaption {
   margin-top: 0;
 }
 
-/* Sem isto uma tabela larga alarga a coluna em vez de fazer scroll dentro dela */
+/* Without this, a wide table stretches the column instead of scrolling inside it */
 .split > *,
 .summary-grid > *,
 .media-grid > * {
@@ -587,8 +617,8 @@ figcaption {
   margin: 16px 0 24px;
   padding: 16px;
   overflow-x: auto;
-  background-color: var(--caixa);
-  border: 1px solid var(--linha);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 6px;
   font-size: 0.9rem;
   line-height: 1.5;
@@ -609,13 +639,13 @@ code {
 .data-table th,
 .data-table td {
   padding: 8px 12px;
-  border-bottom: 1px solid var(--linha);
+  border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
 }
 
 .data-table th {
-  color: var(--cinzento);
+  color: var(--muted);
   font-weight: 600;
 }
 
@@ -630,7 +660,7 @@ code {
   gap: 16px;
 }
 
-/* Sobre */
+/* About */
 .about-grid {
   display: grid;
   grid-template-columns: 3fr 2fr;
@@ -647,7 +677,7 @@ code {
 .timeline {
   margin: 0;
   padding-left: 24px;
-  border-left: 2px solid var(--linha);
+  border-left: 2px solid var(--line);
   list-style: none;
 }
 
@@ -668,7 +698,7 @@ code {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background-color: var(--destaque);
+  background-color: var(--accent);
 }
 
 .timeline h3 {
@@ -677,12 +707,12 @@ code {
 
 .timeline p {
   margin: 0;
-  color: var(--cinzento);
+  color: var(--muted);
 }
 
 .date {
   display: block;
-  color: var(--destaque);
+  color: var(--accent);
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -703,7 +733,7 @@ code {
 
 .skill-list li {
   padding: 14px 0;
-  border-top: 1px solid var(--linha);
+  border-top: 1px solid var(--line);
 }
 
 .skill-head {
@@ -718,21 +748,21 @@ code {
 }
 
 .level {
-  color: var(--destaque);
+  color: var(--accent);
   font-size: 0.85rem;
 }
 
 .level-learning {
-  color: var(--cinzento);
+  color: var(--muted);
 }
 
 .skill-list p {
   margin: 4px 0 0;
-  color: var(--cinzento);
+  color: var(--muted);
   font-size: 0.95rem;
 }
 
-/* Contacto */
+/* Contact */
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
@@ -753,28 +783,28 @@ code {
   justify-content: space-between;
   gap: 8px 16px;
   padding: 16px 0;
-  border-bottom: 1px solid var(--linha);
+  border-bottom: 1px solid var(--line);
 }
 
 .contact-label {
   display: block;
-  color: var(--cinzento);
+  color: var(--muted);
   font-size: 0.85rem;
 }
 
 .copy-btn {
   padding: 6px 14px;
   background: none;
-  border: 1px solid var(--linha);
+  border: 1px solid var(--line);
   border-radius: 6px;
-  color: var(--texto);
+  color: var(--text);
   font-size: 0.9rem;
   cursor: pointer;
   transition: border-color 0.2s;
 }
 
 .copy-btn:hover {
-  border-color: var(--destaque);
+  border-color: var(--accent);
 }
 
 .form-field {
@@ -791,15 +821,15 @@ code {
 .form-field textarea {
   width: 100%;
   padding: 10px 12px;
-  background-color: var(--fundo);
-  border: 1px solid var(--linha);
+  background-color: var(--bg);
+  border: 1px solid var(--line);
   border-radius: 6px;
-  color: var(--texto);
+  color: var(--text);
 }
 
 .form-field input:focus,
 .form-field textarea:focus {
-  border-color: var(--destaque);
+  border-color: var(--accent);
 }
 
 .form-field textarea {
@@ -809,14 +839,14 @@ code {
 
 .form-note {
   margin: 12px 0 0;
-  color: var(--cinzento);
+  color: var(--muted);
   font-size: 0.9rem;
 }
 
-/* Rodapé */
+/* Footer */
 .site-footer {
   margin-top: 40px;
-  border-top: 1px solid var(--linha);
+  border-top: 1px solid var(--line);
 }
 
 .footer-inner {
@@ -827,7 +857,7 @@ code {
   gap: 12px;
   padding-top: 24px;
   padding-bottom: 24px;
-  color: var(--cinzento);
+  color: var(--muted);
   font-size: 0.95rem;
 }
 
@@ -843,7 +873,7 @@ code {
   list-style: none;
 }
 
-/* Tablet na vertical e telemóvel */
+/* Portrait tablet and phone */
 @media (max-width: 760px) {
   h1,
   .hero h1 {
@@ -854,7 +884,7 @@ code {
     display: block;
   }
 
-  /* O menu fica escondido por baixo do cabeçalho até se carregar no botão */
+  /* The menu stays hidden under the header until the button is pressed */
   .nav-list {
     position: absolute;
     top: 100%;
@@ -865,8 +895,8 @@ code {
     max-height: 0;
     overflow: hidden;
     visibility: hidden;
-    background-color: var(--fundo);
-    border-bottom: 1px solid var(--linha);
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--line);
     transition: max-height 0.3s ease, visibility 0.3s;
   }
 
@@ -881,8 +911,8 @@ code {
     border-left: 3px solid transparent;
   }
 
-  .nav-list a.ativo {
-    border-left-color: var(--destaque);
+  .nav-list a.active {
+    border-left-color: var(--accent);
   }
 
   .section {
@@ -895,15 +925,14 @@ code {
   }
 
   .hero {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
-    padding-top: 40px;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-top: 20px;
   }
 
-  .hero-photo {
-    width: 120px;
-    height: 120px;
+  /* On a phone the gameplay clip goes first, before the text */
+  .hero-clip {
+    order: -1;
   }
 
   .about-grid,
@@ -911,8 +940,13 @@ code {
   .contact-grid,
   .summary-grid,
   .split,
-  .media-grid {
+  .media-grid,
+  .other-grid {
     grid-template-columns: 1fr;
+  }
+
+  .other-card {
+    grid-template-columns: 120px 1fr;
   }
 
   .box {
