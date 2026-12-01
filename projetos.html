@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Jogos em Unity e Unreal Engine, efeitos visuais, modelação 3D e web feitos por António Dias no curso.">
+  <meta name="description" content="Jogos em Unity e Unreal Engine, efeitos visuais, modelação 3D e web feitos por António Dias.">
   <title>Projetos | António Dias</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,7 @@
   <main id="conteudo">
     <section class="container page-intro">
       <h1>Projetos</h1>
-      <p>Trabalhos que fiz no curso, de jogos a 3D e web. Clica num projeto para ver mais.</p>
+      <p>Trabalhos que fiz no curso e por conta própria, de jogos a 3D e web. Clica num projeto para ver mais.</p>
     </section>
 
     <div class="container section">
@@ -51,6 +51,38 @@
       </div>
 
       <div class="project-grid">
+        <article class="project-card" data-category="jogos">
+          <img src="assets/img/microarena-parry.jpg" alt="O jogador faz parry ao ataque de um inimigo" width="1280" height="720">
+          <div class="card-body">
+            <h2>Micro Arena</h2>
+            <ul class="tags">
+              <li>Unity</li>
+              <li>C#</li>
+              <li>Individual</li>
+            </ul>
+            <p>Protótipo de combate 3D em que a mecânica principal é o parry.</p>
+            <button class="card-btn" type="button">Ver detalhes</button>
+          </div>
+
+          <div class="project-details" hidden>
+            <p>Um protótipo curto de combate numa arena: três vagas de inimigos e uns dois minutos de jogo. Quis fazer um combate que se percebe só de olhar, por isso todos os ataques inimigos avisam antes de acontecer.</p>
+            <p>O jogador tem um combo de três golpes, um dash com invulnerabilidade e um parry. O Rusher mostra uma barra no chão que vai enchendo antes de investir, e o Sniper tranca a mira antes de disparar. Um parry no momento certo atordoa o Rusher ou devolve o projétil com o dobro do dano. Para não ficar injusto, só dois inimigos podem atacar ao mesmo tempo.</p>
+            <p>Também trabalhei o game feel: hitstop, screen shake com o Cinemachine, flash branco quando alguém leva dano e um pouco de slow motion quando o parry acerta. As animações são do Mixamo e acertei a velocidade de cada golpe para o impacto bater com a hitbox.</p>
+            <p>A primeira versão era difícil demais e o parry não parecia reativo. Depois de testar, aumentei o tempo de aviso dos inimigos, abrandei os projéteis, encurtei a janela do parry e deixei-o cancelar o ataque.</p>
+            <div class="modal-gallery">
+              <img src="assets/img/microarena-aviso.jpg" alt="Um Rusher a avisar o ataque com uma barra vermelha no chão" width="1280" height="720" loading="lazy">
+              <img src="assets/img/microarena-projetil.jpg" alt="Parry a um projétil do Sniper" width="1280" height="720" loading="lazy">
+              <img src="assets/img/microarena-vitoria.jpg" alt="Ecrã de vitória com o tempo da arena" width="1280" height="720" loading="lazy">
+            </div>
+            <ul class="detalhes">
+              <li><span>Motor</span> Unity 6 (URP)</li>
+              <li><span>Linguagem</span> C#</li>
+              <li><span>Equipa</span> Individual</li>
+            </ul>
+            <p class="note">Fiz este projeto com ajuda de IA (Claude) na escrita do código. O conceito, os testes e as decisões de afinação são meus. Personagens e animações do Mixamo, sons CC0 do OpenGameArt e do Kenney.</p>
+          </div>
+        </article>
+
         <article class="project-card" data-category="jogos">
           <img src="assets/img/lawbot-titulo.jpg" alt="Ecrã de título do LawBot" width="1200" height="675">
           <div class="card-body">
