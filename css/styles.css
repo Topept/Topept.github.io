@@ -453,15 +453,6 @@ main {
   font-size: 0.9rem;
 }
 
-/* Sections still waiting for my own text */
-.placeholder {
-  padding: 16px 18px;
-  border: 1px dashed var(--line);
-  border-radius: 6px;
-  color: var(--muted);
-  font-style: italic;
-}
-
 /* Project pages */
 .project-header {
   padding-top: 48px;
