@@ -6,9 +6,6 @@
   <meta name="description" content="Micro Arena: a 3D tactical combat prototype in Unity built around the parry. Parry, enemy design, attack tokens, game feel and the player controller.">
   <title>Micro Arena | António Dias</title>
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&amp;display=swap">
   <link rel="stylesheet" href="../css/normalize.css">
   <link rel="stylesheet" href="../css/styles.css">
   <script src="../js/main.js" defer></script>
@@ -18,13 +15,9 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="../index.html" aria-label="António Dias, home page">AD</a>
-      <nav aria-label="Main menu">
-        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+      <a class="logo" href="../index.html">AD</a>
+      <nav>
+        <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
         <ul class="nav-list" id="menu">
           <li><a href="../index.html">Home</a></li>
           <li><a href="../index.html#projects" class="active">Projects</a></li>
@@ -50,7 +43,7 @@
       </ul>
     </div>
 
-    <div class="container project-hero">
+    <div class="container project-hero" id="full-run">
       <figure>
         <video controls playsinline preload="metadata" poster="../assets/img/microarena-parry.jpg" width="1280" height="720">
           <source src="../assets/video/micro-arena-gameplay.mp4" type="video/mp4">
@@ -60,45 +53,55 @@
       </figure>
     </div>
 
-    <section class="container section" aria-labelledby="overview">
-      <div class="summary-grid">
+    <div class="container">
+      <dl class="meta-bar">
         <div>
-          <h2 id="overview">Overview</h2>
-          <p>Micro Arena is my personal project for my portfolio, focused on combat design and gameplay programming. I did the design and direction, made the architecture decisions, playtested it and tuned the game feel. I used AI tools to speed up writing the code and prototyping.</p>
-          <p>This page goes deep on four systems:</p>
-          <ul class="contrib-list">
-            <li><a href="#parry">Parry</a></li>
-            <li><a href="#enemies">Enemies and attack tokens</a></li>
-            <li><a href="#game-feel">Game feel</a></li>
-            <li><a href="#controller">Player controller</a></li>
-          </ul>
-          <p>The rest is in a short list at the end, under <a href="#also-built">Also built</a>.</p>
+          <dt>Context</dt>
+          <dd>Personal project, solo</dd>
         </div>
+        <div>
+          <dt>Engine / tools</dt>
+          <dd>Unity 6 (URP), C#, Input System, Cinemachine 3, AI Navigation, AI coding assistant</dd>
+        </div>
+        <div>
+          <dt>Role</dt>
+          <dd>Design, direction, architecture decisions, playtesting and game feel tuning</dd>
+        </div>
+        <div>
+          <dt>Play time</dt>
+          <dd>1 to 2 minutes</dd>
+        </div>
+        <div>
+          <dt>Year</dt>
+          <dd>2026</dd>
+        </div>
+      </dl>
+    </div>
 
-        <aside class="box" aria-label="Project details">
-          <dl class="facts">
-            <dt>Type</dt>
-            <dd>Personal project, solo</dd>
-            <dt>My role</dt>
-            <dd>Design, direction, architecture decisions, playtesting and game feel tuning</dd>
-            <dt>Tools</dt>
-            <dd>Unity 6 (URP), C#, Input System, Cinemachine 3, AI Navigation, AI coding assistant</dd>
-            <dt>Play time</dt>
-            <dd>1 to 2 minutes</dd>
-            <dt>Year</dt>
-            <dd>2026</dd>
-          </dl>
-        </aside>
+    <section class="container section overview" id="overview">
+      <div>
+        <h2>Overview</h2>
+        <p>Micro Arena is my personal project for my portfolio, focused on combat design and gameplay programming. I did the design and direction, made the architecture decisions, playtested it and tuned the game feel. I used AI tools to speed up writing the code and prototyping.</p>
+        <p>This page goes deep on four systems. The rest is in a short list at the end.</p>
+        <div class="callout" id="design-goal">
+          <h2>Design goal</h2>
+          <p>I designed Micro Arena this way to put game design fundamentals into practice for my portfolio. I wanted to show that I can create mechanics that feel satisfying and are rewarding to learn.</p>
+        </div>
+      </div>
+      <div>
+        <h2>Contributions</h2>
+        <ol class="contributions">
+          <li><a href="#parry"><span class="num">01</span><span><strong>Parry</strong></span></a></li>
+          <li><a href="#enemies"><span class="num">02</span><span><strong>Enemies and attack tokens</strong></span></a></li>
+          <li><a href="#game-feel"><span class="num">03</span><span><strong>Game feel</strong></span></a></li>
+          <li><a href="#controller"><span class="num">04</span><span><strong>Player controller</strong></span></a></li>
+          <li><a href="#also-built"><span class="num">+</span><span><strong>Also built</strong> <small>combo, arena, audio, UI, editor tools</small></span></a></li>
+        </ol>
       </div>
     </section>
 
-    <section class="container section" id="design-goal">
-      <h2>Design goal</h2>
-      <p>I designed Micro Arena this way to put game design fundamentals into practice for my portfolio. I wanted to show that I can create mechanics that feel satisfying and are rewarding to learn.</p>
-    </section>
-
-    <section class="container section" id="parry">
-      <h2>1. Parry</h2>
+    <section class="container section contribution" id="parry">
+      <h2><span class="num">01</span> Parry</h2>
       <p class="in-short">Press parry just before a hit lands. Inside a 0.25 second window the hit is cancelled: a Rusher gets stunned, and a projectile flies back at the Sniper faster and with double damage.</p>
 
       <div class="media-grid">
@@ -125,8 +128,9 @@
           <li>An attack can be cancelled into a parry while winding up or recovering, but not while the sword's hitbox is active.</li>
         </ul>
 
-        <h3>Design notes</h3>
-        <p>The parry is checked inside the <code>Health</code> component, before any damage is applied. There is only one place that decides if a hit lands, so the parry script and the damage script never race each other. The parry then looks at who attacked to decide the reward.</p>
+        <div class="callout">
+          <h3>Why this way</h3>
+          <p>The parry is checked inside the <code>Health</code> component, before any damage is applied. There is only one place that decides if a hit lands, so the parry script and the damage script never race each other. The parry then looks at who attacked to decide the reward.</p>
 <pre class="code"><code>public bool TakeDamage(DamageInfo info)
 {
     if (IsDead) return false;
@@ -136,14 +140,15 @@
     currentHealth -= info.amount;
     ...
 }</code></pre>
-        <p>The window extension exists because up to two enemies can attack at the same time (see <a href="#enemies">attack tokens</a>). Without it, the second hit would land right after a perfect parry.</p>
-        <p>No cancelling while the hitbox is active is a trade-off: attacking has to be a commitment, or the best strategy becomes mashing attack and parry together. The press isn't lost either. It waits in the input buffer and comes out as soon as the hitbox turns off.</p>
-        <p>The window size changed twice in playtesting. It started bigger, so fights with several enemies were easier. It didn't feel reactive, so it went down to 0.25 s, the animation now starts when the shield comes up, and slow motion and sparks were added to make a good parry feel like a reward.</p>
+          <p>The window extension exists because up to two enemies can attack at the same time (see <a href="#enemies">attack tokens</a>). Without it, the second hit would land right after a perfect parry.</p>
+          <p>No cancelling while the hitbox is active is a trade-off: attacking has to be a commitment, or the best strategy becomes mashing attack and parry together. The press isn't lost either. It waits in the input buffer and comes out as soon as the hitbox turns off.</p>
+          <p>The window size changed twice in playtesting. It started bigger, so fights with several enemies were easier. It didn't feel reactive, so it went down to 0.25 s, the animation now starts when the shield comes up, and slow motion and sparks were added to make a good parry feel like a reward.</p>
+        </div>
       </div>
     </section>
 
-    <section class="container section" id="enemies">
-      <h2>2. Enemies and attack tokens</h2>
+    <section class="container section contribution" id="enemies">
+      <h2><span class="num">02</span> Enemies and attack tokens</h2>
       <p class="in-short">Two enemies that ask for different answers, and a rule that only two of them can attack at the same time, never on the same frame.</p>
 
       <div class="split">
@@ -230,8 +235,8 @@
       </div>
     </section>
 
-    <section class="container section" id="game-feel">
-      <h2>3. Game feel</h2>
+    <section class="container section contribution" id="game-feel">
+      <h2><span class="num">03</span> Game feel</h2>
 
       <div class="split">
         <div class="table-wrap">
@@ -283,8 +288,8 @@ private void ApplyTimeScale()
       </div>
     </section>
 
-    <section class="container section" id="controller">
-      <h2>4. Player controller</h2>
+    <section class="container section contribution" id="controller">
+      <h2><span class="num">04</span> Player controller</h2>
 
       <div class="prose">
         <p>A state machine with six states decides what the player can do. Overlapping actions, like attacking in the middle of a dash, are one of the most common bugs in action games, and keeping the state in one place makes the rules easy to read and change.</p>
@@ -351,8 +356,10 @@ private bool PressedRecently(float pressTime)
     </section>
 
     <section class="container section" id="what-id-change">
-      <h2>What I'd change</h2>
-      <p>I would improve the art. I only used placeholder assets, so the project doesn't have its own style yet. I would also improve the player's attacks, because the animations don't respond to the clicks as satisfyingly as they should.</p>
+      <div class="callout">
+        <h2>What I'd change</h2>
+        <p>I would improve the art. I only used placeholder assets, so the project doesn't have its own style yet. I would also improve the player's attacks, because the animations don't respond to the clicks as satisfyingly as they should.</p>
+      </div>
     </section>
 
     <section class="container section" id="credits">

@@ -5,14 +5,12 @@ if (menuBtn && menu) {
   menuBtn.addEventListener('click', function () {
     // toggle() returns true when the class was added
     const isOpen = menu.classList.toggle('open');
-    menuBtn.classList.toggle('active', isOpen);
     menuBtn.setAttribute('aria-expanded', isOpen);
   });
 
   menu.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', function () {
       menu.classList.remove('open');
-      menuBtn.classList.remove('active');
       menuBtn.setAttribute('aria-expanded', 'false');
     });
   });

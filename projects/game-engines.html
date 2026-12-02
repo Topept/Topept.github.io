@@ -6,9 +6,6 @@
   <meta name="description" content="Rope swing mechanic in Unreal Engine 5, made in Blueprints for a group game in the Game Engines course, explained node by node.">
   <title>Rope Swing Mechanic · UE5 | António Dias</title>
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&amp;display=swap">
   <link rel="stylesheet" href="../css/normalize.css">
   <link rel="stylesheet" href="../css/styles.css">
   <script src="../js/main.js" defer></script>
@@ -18,13 +15,9 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="../index.html" aria-label="António Dias, home page">AD</a>
-      <nav aria-label="Main menu">
-        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+      <a class="logo" href="../index.html">AD</a>
+      <nav>
+        <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
         <ul class="nav-list" id="menu">
           <li><a href="../index.html">Home</a></li>
           <li><a href="../index.html#projects" class="active">Projects</a></li>
@@ -60,50 +53,60 @@
       </figure>
     </div>
 
-    <section class="container section" aria-labelledby="overview">
-      <div class="summary-grid">
+    <div class="container">
+      <dl class="meta-bar">
         <div>
-          <h2 id="overview">Overview</h2>
-          <p>This is a group project that is still in development, so this page will grow with it. For now it covers the mechanic I'm responsible for.</p>
-          <p>All of the rope logic lives in one actor, <code>BP_GrapplePoint</code>. A level designer only has to drop points into the level. The player character didn't need any rope code at all.</p>
-
-          <h3>What is in the Blueprint</h3>
-          <ol class="contrib-list">
-            <li><a href="#structure">The grapple point actor</a>: components, settings and how the graph is organised</li>
-            <li><a href="#detection">Detection</a>: which point is active, and the floating prompt</li>
-            <li><a href="#grab">Grabbing the rope</a>: blocked paths, rope length, attaching the cable</li>
-            <li><a href="#swing">Swing physics</a>: a pendulum on top of Character Movement</li>
-            <li><a href="#release">Letting go</a>: the momentum launch</li>
-            <li><a href="#feedback">Visual feedback</a>: one event for text, light and glow</li>
-          </ol>
+          <dt>Context</dt>
+          <dd>University project, team of 3</dd>
         </div>
+        <div>
+          <dt>Engine / tools</dt>
+          <dd>Unreal Engine 5.8, Blueprints</dd>
+        </div>
+        <div>
+          <dt>Role</dt>
+          <dd>Gameplay: rope swing mechanic</dd>
+        </div>
+        <div>
+          <dt>Course</dt>
+          <dd>Game Engines</dd>
+        </div>
+        <div>
+          <dt>Blueprint size</dt>
+          <dd>244 nodes in 8 commented sections</dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd>In development</dd>
+        </div>
+      </dl>
+    </div>
 
-        <aside class="box" aria-label="Project details">
-          <dl class="facts">
-            <dt>Type</dt>
-            <dd>University project, team of 3</dd>
-            <dt>Course</dt>
-            <dd>Game Engines</dd>
-            <dt>My role</dt>
-            <dd>Gameplay: rope swing mechanic</dd>
-            <dt>Engine</dt>
-            <dd>Unreal Engine 5.8, Blueprints</dd>
-            <dt>Blueprint size</dt>
-            <dd>244 nodes in 8 commented sections</dd>
-            <dt>Status</dt>
-            <dd>In development</dd>
-          </dl>
-        </aside>
+    <section class="container section overview" id="overview">
+      <div>
+        <h2>Overview</h2>
+        <p>This is a group project that is still in development, so this page will grow with it. For now it covers the mechanic I'm responsible for.</p>
+        <p>All of the rope logic lives in one actor, <code>BP_GrapplePoint</code>. A level designer only has to drop points into the level. The player character didn't need any rope code at all.</p>
+        <div class="callout" id="design-goal">
+          <h2>Design goal</h2>
+          <p>This project is still in development for my Game Engines course, where I'm learning the basics of Unreal Engine with Blueprints. My part was creating the rope swing mechanic.</p>
+        </div>
+      </div>
+      <div>
+        <h2>Contributions</h2>
+        <ol class="contributions">
+          <li><a href="#structure"><span class="num">01</span><span><strong>The grapple point actor</strong> <small>components, settings and how the graph is organised</small></span></a></li>
+          <li><a href="#detection"><span class="num">02</span><span><strong>Detection</strong> <small>which point is active, and the floating prompt</small></span></a></li>
+          <li><a href="#grab"><span class="num">03</span><span><strong>Grabbing the rope</strong> <small>blocked paths, rope length, attaching the cable</small></span></a></li>
+          <li><a href="#swing"><span class="num">04</span><span><strong>Swing physics</strong> <small>a pendulum on top of Character Movement</small></span></a></li>
+          <li><a href="#release"><span class="num">05</span><span><strong>Letting go</strong> <small>the momentum launch</small></span></a></li>
+          <li><a href="#feedback"><span class="num">06</span><span><strong>Visual feedback</strong> <small>one event for text, light and glow</small></span></a></li>
+        </ol>
       </div>
     </section>
 
-    <section class="container section" id="design-goal">
-      <h2>Design goal</h2>
-      <p>This project is still in development for my Game Engines course, where I'm learning the basics of Unreal Engine with Blueprints. My part was creating the rope swing mechanic.</p>
-    </section>
-
-    <section class="container section" id="structure">
-      <h2>1. The grapple point actor</h2>
+    <section class="container section contribution" id="structure">
+      <h2><span class="num">01</span> The grapple point actor</h2>
       <p>One self-contained Blueprint with a detection sphere, a cable, a glowing mesh, a light and a floating text. Its Event Graph is split into eight commented sections, one per job.</p>
 
       <figure>
@@ -159,8 +162,8 @@
       </div>
     </section>
 
-    <section class="container section" id="detection">
-      <h2>2. Detection</h2>
+    <section class="container section contribution" id="detection">
+      <h2><span class="num">02</span> Detection</h2>
       <p>When the player is inside a point's sphere, that point lights up and shows "[E] Grab". Only one point can be active at a time, using a tag on the player as a lock.</p>
       <div class="prose">
         <ul>
@@ -172,8 +175,8 @@
       </div>
     </section>
 
-    <section class="container section" id="grab">
-      <h2>3. Grabbing the rope</h2>
+    <section class="container section contribution" id="grab">
+      <h2><span class="num">03</span> Grabbing the rope</h2>
       <p>Pressing E first checks that nothing blocks the path to the anchor. Then it records the rope length, removes the part of the player's velocity that points along the rope, and attaches the cable to the character's right hand.</p>
 
       <figure>
@@ -193,8 +196,8 @@
       </div>
     </section>
 
-    <section class="container section" id="swing">
-      <h2>4. Swing physics</h2>
+    <section class="container section contribution" id="swing">
+      <h2><span class="num">04</span> Swing physics</h2>
       <p>The character keeps its normal falling movement with gravity and air control. Every frame, if the player is further from the anchor than the rope length, the Blueprint pulls them back onto the circle and removes the velocity that would stretch the rope.</p>
 
       <figure>
@@ -221,19 +224,21 @@ if (length(offset) &gt;= ropeLength)            // rope is tight
 velocity *= 1 - swingDamping * deltaTime     // slowly lose energy
 player.rotation = RInterpTo(player.rotation,
     MakeRotFromZX(anchor - player, forward), deltaTime, tiltSpeed)</code></pre>
-        <h3>Details</h3>
-        <ul>
-          <li>When the player is closer than the rope length, nothing happens. The rope only acts when it's tight, like a real rope, so you can fall a bit before it catches you.</li>
-          <li>Velocity pointing towards the anchor is kept. Only the outward part is removed, so the player is never pushed away from the anchor.</li>
-          <li>Set Actor Location uses a sweep. If the correction would push the player into a wall, the rope is released instead of clipping through it.</li>
-          <li>Swing Damping (0.1) makes the swing lose a little energy every second, so it doesn't swing forever.</li>
-          <li>The character tilts to line up with the rope (Tilt Speed 6), so the body hangs from the hand instead of staying upright.</li>
-        </ul>
+        <div class="callout">
+          <h3>Why this way</h3>
+          <ul>
+            <li>When the player is closer than the rope length, nothing happens. The rope only acts when it's tight, like a real rope, so you can fall a bit before it catches you.</li>
+            <li>Velocity pointing towards the anchor is kept. Only the outward part is removed, so the player is never pushed away from the anchor.</li>
+            <li>Set Actor Location uses a sweep. If the correction would push the player into a wall, the rope is released instead of clipping through it.</li>
+            <li>Swing Damping (0.1) makes the swing lose a little energy every second, so it doesn't swing forever.</li>
+            <li>The character tilts to line up with the rope (Tilt Speed 6), so the body hangs from the hand instead of staying upright.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section class="container section" id="release">
-      <h2>5. Letting go</h2>
+    <section class="container section contribution" id="release">
+      <h2><span class="num">05</span> Letting go</h2>
       <p>Pressing E again resets the tilt, restores the movement settings, launches the player with their swing velocity times 1.2 and hides the cable.</p>
 
       <figure>
@@ -250,8 +255,8 @@ player.rotation = RInterpTo(player.rotation,
       </div>
     </section>
 
-    <section class="container section" id="feedback">
-      <h2>6. Visual feedback</h2>
+    <section class="container section contribution" id="feedback">
+      <h2><span class="num">06</span> Visual feedback</h2>
       <p>One custom event, ShowFeedback, receives a message and a colour and updates the text, the light and the glowing mesh together. Yellow means ready, blue means swinging and red means blocked.</p>
       <div class="prose">
         <p>Every part of the graph that needs to change the look of the point calls the same event, so the text, light and material can never get out of sync. The prompts and colours are variables, which makes them easy to change or translate.</p>
@@ -259,8 +264,10 @@ player.rotation = RInterpTo(player.rotation,
     </section>
 
     <section class="container section" id="what-id-change">
-      <h2>What I'd change</h2>
-      <p>It's still in development, but the next thing I would add is an animation for throwing the rope and for the player grabbing it.</p>
+      <div class="callout">
+        <h2>What I'd change</h2>
+        <p>It's still in development, but the next thing I would add is an animation for throwing the rope and for the player grabbing it.</p>
+      </div>
     </section>
 
     <nav class="container section project-nav" aria-label="Other projects">

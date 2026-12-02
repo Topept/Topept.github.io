@@ -6,9 +6,6 @@
   <meta name="description" content="The waterfall tunnel scene from The Matrix recreated in Unreal Engine 5.8, with Niagara water effects, wet ground, puddles and reflections.">
   <title>The Matrix tunnel | António Dias</title>
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&amp;display=swap">
   <link rel="stylesheet" href="../css/normalize.css">
   <link rel="stylesheet" href="../css/styles.css">
   <script src="../js/main.js" defer></script>
@@ -18,13 +15,9 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="../index.html" aria-label="António Dias, home page">AD</a>
-      <nav aria-label="Main menu">
-        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+      <a class="logo" href="../index.html">AD</a>
+      <nav>
+        <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
         <ul class="nav-list" id="menu">
           <li><a href="../index.html">Home</a></li>
           <li><a href="../index.html#projects" class="active">Projects</a></li>
@@ -56,42 +49,51 @@
       </figure>
     </div>
 
-    <section class="container section" aria-labelledby="overview">
-      <div class="summary-grid">
+    <div class="container">
+      <dl class="meta-bar">
         <div>
-          <h2 id="overview">Overview</h2>
-          <p>My reference was the shot in the film where a car stops in a tunnel and a wall of water falls at the far end. The goal was to get close to that mood: a dark, wet tunnel, a heavy curtain of water, red tail lights reflected on the ground and the green tint the film is known for.</p>
-          <p>All the assets are organised in one folder with consistent prefixes (T_ textures, M_ materials, MI_ material instances, SM_ meshes, NS_ Niagara systems, NE_ emitters), so anyone opening the project can find things.</p>
-
-          <h3>What is in the scene</h3>
-          <ol class="contrib-list">
-            <li><a href="#waterfall">Waterfall and splash</a>: two Niagara systems, five emitters</li>
-            <li><a href="#ground">Wet asphalt and puddles</a>: blending dry and wet materials</li>
-            <li><a href="#reflections">Reflections</a>: the wet floor reflecting the lights</li>
-            <li><a href="#lighting">Light, fog and camera</a>: the Matrix colour and the framing</li>
-            <li><a href="#process">Process</a>: how the scene was built, step by step</li>
-          </ol>
+          <dt>Context</dt>
+          <dd>University project, individual</dd>
         </div>
+        <div>
+          <dt>Engine / tools</dt>
+          <dd>Unreal Engine 5.8: Niagara, Material Editor, Post Process</dd>
+        </div>
+        <div>
+          <dt>Role</dt>
+          <dd>All five effects, the materials and the tunnel</dd>
+        </div>
+        <div>
+          <dt>Course</dt>
+          <dd>VFX for Games</dd>
+        </div>
+        <div>
+          <dt>Performance</dt>
+          <dd>Above 30 fps (about 60 fps on an RTX 4060)</dd>
+        </div>
+      </dl>
+    </div>
 
-        <aside class="box" aria-label="Project details">
-          <dl class="facts">
-            <dt>Type</dt>
-            <dd>University project, individual</dd>
-            <dt>Course</dt>
-            <dd>VFX for Games</dd>
-            <dt>Engine</dt>
-            <dd>Unreal Engine 5.8</dd>
-            <dt>Tools used</dt>
-            <dd>Niagara, Material Editor, Post Process</dd>
-            <dt>Performance</dt>
-            <dd>Above 30 fps (about 60 fps on an RTX 4060)</dd>
-          </dl>
-        </aside>
+    <section class="container section overview" id="overview">
+      <div>
+        <h2>Overview</h2>
+        <p>My reference was the shot in the film where a car stops in a tunnel and a wall of water falls at the far end. The goal was to get close to that mood: a dark, wet tunnel, a heavy curtain of water, red tail lights reflected on the ground and the green tint the film is known for.</p>
+        <p>All the assets are organised in one folder with consistent prefixes (T_ textures, M_ materials, MI_ material instances, SM_ meshes, NS_ Niagara systems, NE_ emitters), so anyone opening the project can find things.</p>
+      </div>
+      <div>
+        <h2>Contributions</h2>
+        <ol class="contributions">
+          <li><a href="#waterfall"><span class="num">01</span><span><strong>Waterfall and splash</strong> <small>two Niagara systems, five emitters</small></span></a></li>
+          <li><a href="#ground"><span class="num">02</span><span><strong>Wet asphalt and puddles</strong> <small>blending dry and wet materials</small></span></a></li>
+          <li><a href="#reflections"><span class="num">03</span><span><strong>Reflections</strong> <small>the wet floor reflecting the lights</small></span></a></li>
+          <li><a href="#lighting"><span class="num">04</span><span><strong>Light, fog and camera</strong> <small>the Matrix colour and the framing</small></span></a></li>
+          <li><a href="#process"><span class="num">05</span><span><strong>Process</strong> <small>how the scene was built, step by step</small></span></a></li>
+        </ol>
       </div>
     </section>
 
-    <section class="container section" id="waterfall">
-      <h2>1. Waterfall and splash</h2>
+    <section class="container section contribution" id="waterfall">
+      <h2><span class="num">01</span> Waterfall and splash</h2>
       <p>The waterfall is three layers of particles plus planes with a falling water material behind them. Where it hits the ground, a second system makes splashes and low mist.</p>
 
       <figure>
@@ -206,8 +208,8 @@
       </div>
     </section>
 
-    <section class="container section" id="ground">
-      <h2>2. Wet asphalt and puddles</h2>
+    <section class="container section contribution" id="ground">
+      <h2><span class="num">02</span> Wet asphalt and puddles</h2>
       <p>One ground material mixes dry and wet asphalt. Puddles collect in the low parts of the surface, along the kerb and in the tyre tracks, and inside them the water is dark, mirror-like and moves with the wind.</p>
 
       <div class="media-grid">
@@ -281,8 +283,8 @@
       </div>
     </section>
 
-    <section class="container section" id="reflections">
-      <h2>3. Reflections</h2>
+    <section class="container section contribution" id="reflections">
+      <h2><span class="num">03</span> Reflections</h2>
       <p>Screen Space Reflections make the wet floor and the puddles reflect the waterfall, the street lights and the car's red tail lights.</p>
 
       <figure>
@@ -291,8 +293,8 @@
       </figure>
     </section>
 
-    <section class="container section" id="lighting">
-      <h2>4. Light, fog and camera</h2>
+    <section class="container section contribution" id="lighting">
+      <h2><span class="num">04</span> Light, fog and camera</h2>
       <p>Glowing planes behind the waterfall fake the street lamps and a traffic light. Blue-green fog and a LUT give the Matrix colour, and a 35 mm cine camera frames the shot like the film.</p>
 
       <div class="split">
@@ -310,8 +312,8 @@
       </div>
     </section>
 
-    <section class="container section" id="process">
-      <h2>5. Process</h2>
+    <section class="container section contribution" id="process">
+      <h2><span class="num">05</span> Process</h2>
       <p>I built the scene in layers: first the space and the lights, then the water curtain, then the Niagara particles, and then the final polish.</p>
 
       <div class="media-grid">

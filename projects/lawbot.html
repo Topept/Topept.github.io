@@ -6,9 +6,6 @@
   <meta name="description" content="LawBot: a 2D action platformer made in Unity by a team of three. I was the programmer. Systems, code and playtest changes explained.">
   <title>LawBot | António Dias</title>
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&amp;display=swap">
   <link rel="stylesheet" href="../css/normalize.css">
   <link rel="stylesheet" href="../css/styles.css">
   <script src="../js/main.js" defer></script>
@@ -18,13 +15,9 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="../index.html" aria-label="António Dias, home page">AD</a>
-      <nav aria-label="Main menu">
-        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+      <a class="logo" href="../index.html">AD</a>
+      <nav>
+        <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
         <ul class="nav-list" id="menu">
           <li><a href="../index.html">Home</a></li>
           <li><a href="../index.html#projects" class="active">Projects</a></li>
@@ -47,6 +40,9 @@
         <li>Team of 3</li>
         <li>Programmer</li>
       </ul>
+      <div class="button-row">
+        <a class="btn play-link" href="https://gentle-blob-studios.itch.io/lawbot" target="_blank" rel="noopener noreferrer">Play on itch.io</a>
+      </div>
     </div>
 
     <div class="container project-hero">
@@ -56,58 +52,67 @@
       </figure>
     </div>
 
-    <section class="container section" aria-labelledby="overview">
-      <div class="summary-grid">
+    <div class="container">
+      <dl class="meta-bar">
         <div>
-          <h2 id="overview">Overview</h2>
-          <p>LawBot is a side-scrolling shooter. You move, jump and shoot through ten waves of enemies that get faster and tougher, and after each wave a shop opens where you choose how to build your robot. There are three difficulty levels and an endless mode.</p>
-          <p>We worked as a small studio, Gentle Blob Studios: Mariana as game designer and project manager, Joaquim as artist, and me as programmer. I wrote the game's code (32 C# scripts), built the first prototype and helped with the game design. We tested the prototype with 8 players from our target audience, and their feedback shaped the final version.</p>
-
-          <h3>My work on the game</h3>
-          <ol class="contrib-list">
-            <li><a href="#player">Player controller</a>: movement, double jump with a jump buffer, dash</li>
-            <li><a href="#attacks">One button, two attacks</a>: quick shots and a charged laser</li>
-            <li><a href="#waves">Waves and spawning</a>: how each wave is built and how it scales</li>
-            <li><a href="#enemies">Enemies</a>: melee AI, bottle throwers, stomping, elites</li>
-            <li><a href="#shop">Shop and upgrades</a>: 16 upgrades in three tiers</li>
-            <li><a href="#difficulty">Difficulty and modes</a>: Easy, Normal, Hard and Endless</li>
-            <li><a href="#feel">Feedback and game feel</a>: shake, knockback, low health warning</li>
-            <li><a href="#menus">Menus and settings</a>: audio, video, key rebinding</li>
-            <li><a href="#playtests">Playtesting</a>: what players said and what changed</li>
-          </ol>
+          <dt>Context</dt>
+          <dd>University project, team of 3</dd>
         </div>
+        <div>
+          <dt>Engine / tools</dt>
+          <dd>Unity 6, C#, Input System, Cinemachine</dd>
+        </div>
+        <div>
+          <dt>Role</dt>
+          <dd>Game programmer, with help on the game design</dd>
+        </div>
+        <div>
+          <dt>Course</dt>
+          <dd>2D Game Project</dd>
+        </div>
+        <div>
+          <dt>Team</dt>
+          <dd>Mariana Falcão (game design, project management), Joaquim Rodrigues (art)</dd>
+        </div>
+        <div>
+          <dt>Code</dt>
+          <dd>32 scripts, about 3,700 lines</dd>
+        </div>
+        <div>
+          <dt>Year</dt>
+          <dd>2026</dd>
+        </div>
+      </dl>
+    </div>
 
-        <aside class="box" aria-label="Project details">
-          <dl class="facts">
-            <dt>Type</dt>
-            <dd>University project, team of 3</dd>
-            <dt>Course</dt>
-            <dd>2D Game Project</dd>
-            <dt>My role</dt>
-            <dd>Game programmer, with help on the game design</dd>
-            <dt>Team</dt>
-            <dd>Mariana Falcão (game design, project management), Joaquim Rodrigues (art)</dd>
-            <dt>Engine</dt>
-            <dd>Unity 6, C#, Input System, Cinemachine</dd>
-            <dt>Code</dt>
-            <dd>32 scripts, about 3,700 lines</dd>
-            <dt>Year</dt>
-            <dd>2026</dd>
-          </dl>
-          <div class="button-row">
-            <a class="btn" href="https://gentle-blob-studios.itch.io/lawbot" target="_blank" rel="noopener noreferrer">Play on itch.io</a>
-          </div>
-        </aside>
+    <section class="container section overview" id="overview">
+      <div>
+        <h2>Overview</h2>
+        <p>LawBot is a side-scrolling shooter. You move, jump and shoot through ten waves of enemies that get faster and tougher, and after each wave a shop opens where you choose how to build your robot. There are three difficulty levels and an endless mode.</p>
+        <p>We worked as a small studio, Gentle Blob Studios: Mariana as game designer and project manager, Joaquim as artist, and me as programmer. I wrote the game's code (32 C# scripts), built the first prototype and helped with the game design. We tested the prototype with 8 players from our target audience, and their feedback shaped the final version.</p>
+        <div class="callout" id="design-goal">
+          <h2>Design goal</h2>
+          <p>The idea came at a time when I was playing a lot of roguelikes, so I decided to try making my own, using the basic knowledge I had to make a 2D game. I was the programmer, and I came up with and implemented the mechanics, so I worked on both the game design and the programming.</p>
+        </div>
+      </div>
+      <div>
+        <h2>Contributions</h2>
+        <ol class="contributions">
+          <li><a href="#player"><span class="num">01</span><span><strong>Player controller</strong> <small>movement, double jump with a jump buffer, dash</small></span></a></li>
+          <li><a href="#attacks"><span class="num">02</span><span><strong>One button, two attacks</strong> <small>quick shots and a charged laser</small></span></a></li>
+          <li><a href="#waves"><span class="num">03</span><span><strong>Waves and spawning</strong> <small>how each wave is built and how it scales</small></span></a></li>
+          <li><a href="#enemies"><span class="num">04</span><span><strong>Enemies</strong> <small>melee AI, bottle throwers, stomping, elites</small></span></a></li>
+          <li><a href="#shop"><span class="num">05</span><span><strong>Shop and upgrades</strong> <small>16 upgrades in three tiers</small></span></a></li>
+          <li><a href="#difficulty"><span class="num">06</span><span><strong>Difficulty and modes</strong> <small>Easy, Normal, Hard and Endless</small></span></a></li>
+          <li><a href="#feel"><span class="num">07</span><span><strong>Feedback and game feel</strong> <small>shake, knockback, low health warning</small></span></a></li>
+          <li><a href="#menus"><span class="num">08</span><span><strong>Menus and settings</strong> <small>audio, video, key rebinding</small></span></a></li>
+          <li><a href="#playtests"><span class="num">09</span><span><strong>Playtesting</strong> <small>what players said and what changed</small></span></a></li>
+        </ol>
       </div>
     </section>
 
-    <section class="container section" id="design-goal">
-      <h2>Design goal</h2>
-      <p>The idea came at a time when I was playing a lot of roguelikes, so I decided to try making my own, using the basic knowledge I had to make a 2D game. I was the programmer, and I came up with and implemented the mechanics, so I worked on both the game design and the programming.</p>
-    </section>
-
-    <section class="container section" id="player">
-      <h2>1. Player controller</h2>
+    <section class="container section contribution" id="player">
+      <h2><span class="num">01</span> Player controller</h2>
       <p>Side movement, a double jump, a dash on Shift, and a jump buffer so a jump pressed slightly before landing still happens.</p>
 
       <div class="split">
@@ -151,8 +156,8 @@ if (grounded &amp;&amp; !wasGrounded)
       </div>
     </section>
 
-    <section class="container section" id="attacks">
-      <h2>2. One button, two attacks</h2>
+    <section class="container section contribution" id="attacks">
+      <h2><span class="num">02</span> One button, two attacks</h2>
       <p>Tap to shoot. Hold for 3 seconds and the robot changes colour, and releasing fires a laser that pierces through enemies. Both attacks are on the same button.</p>
 
       <div class="split">
@@ -205,8 +210,8 @@ if (grounded &amp;&amp; !wasGrounded)
       </div>
     </section>
 
-    <section class="container section" id="waves">
-      <h2>3. Waves and spawning</h2>
+    <section class="container section contribution" id="waves">
+      <h2><span class="num">03</span> Waves and spawning</h2>
       <p>Ten waves. Each one has more enemies, spawns them faster and allows more on screen at once. When a wave is cleared the shop opens, and the next wave only starts when you are done shopping.</p>
 
       <div class="split">
@@ -275,8 +280,8 @@ if (grounded &amp;&amp; !wasGrounded)
       </div>
     </section>
 
-    <section class="container section" id="enemies">
-      <h2>4. Enemies</h2>
+    <section class="container section contribution" id="enemies">
+      <h2><span class="num">04</span> Enemies</h2>
       <p>A melee enemy that chases and attacks, a thrower that pops up and throws bottles, and a stomp attack for jumping on enemies. Every wave makes enemies stronger, and some become elites.</p>
 
       <div class="split">
@@ -322,8 +327,8 @@ public void DealDamage()
       </div>
     </section>
 
-    <section class="container section" id="shop">
-      <h2>5. Shop and upgrades</h2>
+    <section class="container section contribution" id="shop">
+      <h2><span class="num">05</span> Shop and upgrades</h2>
       <p>After each wave a shop building unlocks. Inside, 3 random cards come from a pool of 16 upgrades in three tiers, and each level of an upgrade costs 40% more than the last.</p>
 
       <div class="media-grid">
@@ -403,8 +408,8 @@ private int GetScaledCost(UpgradeData offer)
       </div>
     </section>
 
-    <section class="container section" id="difficulty">
-      <h2>6. Difficulty and modes</h2>
+    <section class="container section contribution" id="difficulty">
+      <h2><span class="num">06</span> Difficulty and modes</h2>
       <p>Three difficulty levels change the enemies and also the rewards. Harder means more score but less money, so the shop is tighter. Endless mode removes the wave and level limits.</p>
 
       <div class="table-wrap">
@@ -458,8 +463,8 @@ private int GetScaledCost(UpgradeData offer)
       </div>
     </section>
 
-    <section class="container section" id="feel">
-      <h2>7. Feedback and game feel</h2>
+    <section class="container section contribution" id="feel">
+      <h2><span class="num">07</span> Feedback and game feel</h2>
       <p>Every hit has screen shake, knockback and a flash. When health is low, a heartbeat gets louder and faster and the screen glitches, as if the robot is breaking down.</p>
       <div class="prose">
         <ul>
@@ -474,8 +479,8 @@ private int GetScaledCost(UpgradeData offer)
       </div>
     </section>
 
-    <section class="container section" id="menus">
-      <h2>8. Menus and settings</h2>
+    <section class="container section contribution" id="menus">
+      <h2><span class="num">08</span> Menus and settings</h2>
       <p>A main menu with difficulty and mode selection, a pause menu, and settings for audio, video and controls, all saved between sessions.</p>
       <div class="prose">
         <ul>
@@ -487,8 +492,8 @@ private int GetScaledCost(UpgradeData offer)
       </div>
     </section>
 
-    <section class="container section" id="playtests">
-      <h2>9. Playtesting</h2>
+    <section class="container section contribution" id="playtests">
+      <h2><span class="num">09</span> Playtesting</h2>
       <p>We tested the prototype with 8 players from our target audience. Most rated it 4 or 5 out of 5 for fun, and their comments pointed to specific problems that the final version fixes.</p>
 
       <div class="table-wrap">
@@ -530,8 +535,10 @@ private int GetScaledCost(UpgradeData offer)
     </section>
 
     <section class="container section" id="what-id-change">
-      <h2>What I'd change</h2>
-      <p>I would probably rework the way the game plays. It can get quite repetitive and isn't very rewarding, so I would give more depth to the game and the enemies.</p>
+      <div class="callout">
+        <h2>What I'd change</h2>
+        <p>I would probably rework the way the game plays. It can get quite repetitive and isn't very rewarding, so I would give more depth to the game and the enemies.</p>
+      </div>
     </section>
 
     <nav class="container section project-nav" aria-label="Other projects">

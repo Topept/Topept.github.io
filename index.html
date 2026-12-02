@@ -6,9 +6,6 @@
   <meta name="description" content="António Dias, game designer and gameplay programmer (Unity / C#). Second-year Digital Games and Multimedia student at the Polytechnic of Leiria, looking for a game design or gameplay programming internship from August 2027.">
   <title>António Dias | Game Designer &amp; Gameplay Programmer</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&amp;display=swap">
   <link rel="stylesheet" href="css/normalize.css">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
@@ -18,13 +15,9 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="index.html" aria-label="António Dias, home page">AD</a>
-      <nav aria-label="Main menu">
-        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+      <a class="logo" href="index.html">AD</a>
+      <nav>
+        <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
         <ul class="nav-list" id="menu">
           <li><a href="index.html" class="active" aria-current="page">Home</a></li>
           <li><a href="index.html#projects">Projects</a></li>
@@ -38,93 +31,105 @@
 
   <main id="content">
     <section class="container hero">
-      <div>
-        <h1>António Dias</h1>
-        <p class="role">Game Designer &amp; Gameplay Programmer · Unity / C# · Internship from August 2027 (on-site or remote)</p>
-        <p class="subtitle">Second-year Digital Games and Multimedia student at the Polytechnic of Leiria.</p>
-        <div class="button-row">
-          <a class="btn" href="projects/micro-arena.html">Micro Arena</a>
-          <a class="btn btn-outline" href="https://github.com/Topept" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <!-- TODO: pôr o CV em assets/cv/antonio-dias-cv.pdf e descomentar este botão
-          <a class="btn btn-outline" href="assets/cv/antonio-dias-cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
-          -->
-        </div>
+      <h1>António Dias</h1>
+      <p class="role">Game Design &amp; Gameplay Programming</p>
+      <p class="hero-text">Second-year Digital Games and Multimedia student at the Polytechnic of Leiria, looking for an internship from August 2027 (on-site or remote).</p>
+      <div class="button-row">
+        <a class="btn play-link" href="https://gentle-blob-studios.itch.io/lawbot" target="_blank" rel="noopener noreferrer">Play LawBot</a>
+        <a class="btn btn-outline" href="https://github.com/Topept" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <!-- TODO: pôr o CV em assets/cv/antonio-dias-cv.pdf e descomentar este botão
+        <a class="btn btn-outline" href="assets/cv/antonio-dias-cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        -->
       </div>
-      <figure class="hero-clip">
-        <video autoplay muted loop playsinline poster="assets/img/microarena-parry.jpg" width="1280" height="720" aria-label="Micro Arena gameplay: the player parries a charging enemy and counter-attacks">
-          <source src="assets/video/microarena-counter.mp4" type="video/mp4">
-        </video>
-        <figcaption class="note">Micro Arena: parry, then counter-attack.</figcaption>
-      </figure>
     </section>
 
     <section class="container section" id="projects">
-      <h2>Games</h2>
+      <div class="section-head">
+        <h2>Games</h2>
+        <p class="meta">Unity / C# · Unreal / Blueprints</p>
+      </div>
 
-      <div class="project-grid">
-        <a class="project-card" href="projects/micro-arena.html">
-          <img src="assets/img/microarena-parry.jpg" alt="The player parries an enemy attack in Micro Arena" width="1280" height="720">
-          <div class="card-body">
-            <h3>Micro Arena</h3>
-            <ul class="tags">
-              <li>Unity</li>
-              <li>C#</li>
-              <li>Solo</li>
-            </ul>
+      <div class="project-list">
+        <article class="project-card">
+          <a class="media-box" href="projects/micro-arena.html">
+            <video autoplay muted loop playsinline poster="assets/img/microarena-parry.jpg" width="1280" height="720" aria-label="Micro Arena gameplay: the player parries a charging enemy and counter-attacks">
+              <source src="assets/video/microarena-counter.mp4" type="video/mp4">
+            </video>
+          </a>
+          <div class="card-info">
+            <span class="num">01</span>
+            <h3><a href="projects/micro-arena.html">Micro Arena</a></h3>
+            <p class="meta">Unity 6 / C# · Solo · Personal · 2026</p>
             <p>A 3D tactical combat prototype built around the parry.</p>
-            <span class="card-more">View project</span>
+            <div class="button-row">
+              <a class="btn" href="projects/micro-arena.html">Case study</a>
+            </div>
           </div>
-        </a>
+        </article>
 
-        <a class="project-card" href="projects/lawbot.html">
-          <img src="assets/img/lawbot-titulo.jpg" alt="LawBot title screen" width="1200" height="675">
-          <div class="card-body">
-            <h3>LawBot</h3>
-            <ul class="tags">
-              <li>Unity</li>
-              <li>C#</li>
-              <li>Team of 3</li>
-            </ul>
+        <article class="project-card">
+          <a class="media-box" href="projects/lawbot.html">
+            <img src="assets/img/lawbot-gameplay.jpg" alt="LawBot: a wave in progress with the enemies-left counter" width="1200" height="675">
+          </a>
+          <div class="card-info">
+            <span class="num">02</span>
+            <h3><a href="projects/lawbot.html">LawBot</a></h3>
+            <p class="meta">Unity 6 / C# · Team of 3 · University · 2026</p>
             <p>A 2D action shooter where a small robot fights waves of enemies. I was the programmer.</p>
-            <span class="card-more">View project</span>
+            <div class="button-row">
+              <a class="btn play-link" href="https://gentle-blob-studios.itch.io/lawbot" target="_blank" rel="noopener noreferrer">Play on itch.io</a>
+              <a class="btn btn-outline" href="projects/lawbot.html">Case study</a>
+            </div>
           </div>
-        </a>
+        </article>
 
-        <a class="project-card" href="projects/game-engines.html">
-          <img src="assets/img/unreal-capa.jpg" alt="Character hanging from a rope in a test level" width="1280" height="720">
-          <div class="card-body">
-            <span class="badge">In development</span>
-            <h3>Rope Swing Mechanic · UE5</h3>
-            <ul class="tags">
-              <li>Unreal Engine</li>
-              <li>Blueprints</li>
-              <li>Team of 3</li>
-            </ul>
+        <article class="project-card">
+          <a class="media-box" href="projects/game-engines.html">
+            <video autoplay muted loop playsinline poster="assets/img/rope-swing-poster.jpg" width="1280" height="720" aria-label="The rope swing in a test level">
+              <source src="assets/video/rope-swing-loop.mp4" type="video/mp4">
+            </video>
+          </a>
+          <div class="card-info">
+            <span class="num">03</span>
+            <h3><a href="projects/game-engines.html">Rope Swing Mechanic</a></h3>
+            <p class="meta">UE5 / Blueprints · Team of 3 · University</p>
             <p>My part of a group game: grab points in the air, swing, and let go with momentum.</p>
-            <span class="card-more">View project</span>
+            <span class="badge">In development</span>
+            <div class="button-row">
+              <a class="btn" href="projects/game-engines.html">Case study</a>
+            </div>
           </div>
-        </a>
+        </article>
       </div>
     </section>
 
     <section class="container section" id="other-work">
-      <h2>Other work</h2>
-      <div class="other-grid">
-        <a class="other-card" href="projects/matrix-tunnel.html">
-          <img src="assets/img/vfx-capa.jpg" alt="Car parked in the tunnel in front of the waterfall" width="1042" height="586" loading="lazy">
-          <div>
+      <div class="section-head">
+        <h2>Other work</h2>
+        <p class="meta">VFX · 3D modelling</p>
+      </div>
+      <ol class="extras">
+        <li>
+          <a class="extra" href="projects/matrix-tunnel.html">
+            <span class="media-box">
+              <img src="assets/img/vfx-capa.jpg" alt="Car parked in the tunnel in front of the waterfall" width="1042" height="586" loading="lazy">
+            </span>
+            <span class="num">04</span>
             <h3>The Matrix tunnel</h3>
             <p>Niagara water effects and wet materials in Unreal.</p>
-          </div>
-        </a>
-        <a class="other-card" href="projects/leaning-tower.html">
-          <img src="assets/img/torre-frente.jpg" alt="Render of the leaning tower on a small island" width="1280" height="720" loading="lazy">
-          <div>
+          </a>
+        </li>
+        <li>
+          <a class="extra" href="projects/leaning-tower.html">
+            <span class="media-box">
+              <img src="assets/img/torre-frente.jpg" alt="Render of the leaning tower on a small island" width="1280" height="720" loading="lazy">
+            </span>
+            <span class="num">05</span>
             <h3>Leaning tower</h3>
             <p>A low-poly, hand-painted model made in Blender.</p>
-          </div>
-        </a>
-      </div>
+          </a>
+        </li>
+      </ol>
     </section>
 
     <section class="container section">
